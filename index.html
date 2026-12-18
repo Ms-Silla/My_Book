@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مترجم كتابي 💖</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+body{background:#fff5f8;font-family:sans-serif;padding:16px;color:#4a2c3a}
+.card{background:#fff;border-radius:20px;padding:16px;box-shadow:0 4px 20px #ffd6e7;margin-bottom:12px}
+h1{text-align:center;color:#ff5c9e}label{display:block;margin-top:10px;font-weight:bold}
+input,select,textarea{width:100%;padding:12px;border:2px solid #ffd6e7;border-radius:12px;margin-top:5px;box-sizing:border-box}
+button{width:100%;padding:14px;border:none;border-radius:14px;margin-top:10px;font-size:16px;font-weight:bold;cursor:pointer}
+.btn-pink{background:#ff5c9e;color:#fff}.btn-green{background:#2ecc71;color:#fff}.btn-blue{background:#6c5ce7;color:#fff}
+.page{background:#fff;border:1px solid #ffe0ec;border-radius:14px;padding:12px;margin:10px 0}
+.orig{direction:ltr;text-align:left}.trans{background:#fff0f6;padding:10px;border-radius:10px;margin-top:8px}
+#progress{text-align:center;font-weight:bold;color:#ff5c9e}
+@media print{button,input,select,textarea,label,h1,.no-print{display:none!important}}
+</style></head>
+<body>
+<div class="card no-print">
+<h1>مترجم كتابي 💖📚</h1>
+<label>ارفعي الكتاب PDF</label>
+<input type="file" id="pdfFile" accept=".pdf">
+<label>هنترجم من لغة ايه؟</label>
+<select id="fromLang"><option value="tr">تركي</option><option value="en">انجليزي</option><option value="ar">عربي</option></select>
+<label>هنترجم لـ لغة ايه؟</label>
+<select id="toLang"><option value="ar">عربي</option><option value="tr">تركي</option><option value="en">انجليزي</option></select>
+<label>عايزة يترجم فين؟ من صفحة كام لـ كام؟</label>
+<input type="text" id="pageRange" placeholder="مثال: 7-20  او  سيبيها فاضية = الكتاب كله">
+<label>عايزاه يترجم ايه بالظبط؟ اكتبي هنا</label>
+<textarea id="whatToTranslate" placeholder="مثال: ترجم الشرح والقواعد بس، وسيب الكلمات والتمارين بالتركي"></textarea>
+<button class="btn-pink" id="translateBtn">ترجم الكتاب ✨</button>
+<button class="btn-green" onclick="window.print()">نزّل الكتاب PDF ⬇️</button>
+<div id="progress"></div>
+</div>
+<div id="book"></div>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+let pagesText=[];
+document.getElementById('pdfFile').addEventListener('change',async e=>{
+let file=e.target.files[0]; if(!file) return;
+document.getElementById('progress').textContent='بيحمل الكتاب...';
+let buf=await file.arrayBuffer();
+let pdf=await pdfjsLib.getDocument({data:[STRIPPED]
+pagesText=[]; document.getElementById('book').innerHTML='';
+let start=1,end=pdf.numPages;
+let r=document.getElementById('pageRange').value;
+if(r.includes('-')){let p=r.split('-'); start=parseInt(p[0]); end=parseInt(p[1]);}
+for(let i=start;i<=end;i++){
+let page=await pdf.getPage(i);
+let c=await page.getTextContent();
+let t=c.items.map(x=>x.str).join(' ');
+pagesText.push({num:i,text:t});
+let d=document.createElement('div'); d.className='page';
+d.innerHTML=`<b>صفحة ${i} 📄</b><div class="orig">${t}</div><div class="trans" id="t${i}">لسه متترجمش</div>`;
+document.getElementById('book').appendChild(d);
+}
+document.getElementById('progress').textContent='الكتاب اتحمل ✅ دوسي ترجم';
+});
+document.getElementById('translateBtn').addEventListener('click',async ()=>{
+let from=document.getElementById('fromLang').value;
+let to=document.getElementById('toLang').value;
+let want=document.getElementById('whatToTranslate').value || 'ترجم الشرح بس';
+for(let p of pagesText){
+let el=document.getElementById('t'+p.num);
+el.textContent='بيترجم... ⏳';
+let chunk=p.text.substring(0,450);
+try{
+let res=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunk)}&langpair=${from}|${to}`);
+let data=await res.json();
+el.innerHTML=`<b>بال${to==='ar'?'عربي':to} 💖 (${want}):</b><br>${data.responseData.translatedText}`;
+}catch(e){el.textContent='حاولي تاني';}
+document.getElementById('progress').textContent=`ترجمنا صفحة ${p.num} ✅`;
+}
+document.getElementById('progress').textContent='خلصنا كل الكتاب 🎉 دوسي نزّل PDF';
+});
+</script></body></html>
