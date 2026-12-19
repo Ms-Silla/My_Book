@@ -5,25 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مترجم الكتاب</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
 body{background:#fff;font-family:Arial,sans-serif;padding:14px;color:#111;margin:0}
-.container{max-width:820px;margin:0 auto}
-h1{text-align:center;color:#cc0000;font-size:28px;margin:10px 0}
+.container{max-width:860px;margin:0 auto}
+h1{text-align:center;color:#cc0000;font-size:28px}
 .card{border:2px solid #e0e0e0;border-radius:12px;padding:18px;margin-bottom:14px}
 label{display:block;margin-top:14px;font-weight:bold;font-size:17px}
-input,select,textarea{width:100%;padding:13px;border:2px solid #ccc;border-radius:8px;margin-top:6px;font-size:16px;box-sizing:border-box}
+input,select{width:100%;padding:13px;border:2px solid #ccc;border-radius:8px;margin-top:6px;font-size:16px;box-sizing:border-box}
 button{width:100%;padding:15px;border:none;border-radius:8px;margin-top:12px;font-size:18px;font-weight:bold;cursor:pointer}
 .btn-red{background:#cc0000;color:#fff}
 .btn-black{background:#111;color:#fff;display:none}
-.btn-grey{background:#eee;color:#111}
-.row{display:flex;gap:8px}.row button{flex:1}
 #barWrap{background:#eee;border-radius:8px;height:24px;margin-top:14px;display:none;overflow:hidden}
 #bar{background:#cc0000;height:100%;width:0%;text-align:center;color:#fff;line-height:24px;font-size:14px}
 #status{text-align:center;font-weight:bold;margin-top:10px}
-.page{border:1px solid #ddd;border-radius:8px;padding:14px;margin:12px 0}
-.orig{direction:ltr;text-align:left}
-.trans{background:#f7f7f7;padding:12px;border-radius:8px;margin-top:10px;line-height:1.8}
-@media print{button,input,select,textarea,label,h1,.no-print{display:none!important}}
+.pageWrap{position:relative;border:1px solid #ddd;border-radius:8px;margin:14px 0;overflow:hidden;background:#fff}
+.pageWrap img{width:100%;display:block}
+.overlay{position:absolute;background:#fff;padding:2px 4px;font-size:13px;line-height:1.5;text-align:right;direction:rtl;overflow:hidden}
+.pagenum{text-align:center;font-weight:bold;color:#cc0000;margin:10px 0}
+@media print{button,input,select,label,h1,.no-print{display:none!important}.pageWrap{border:none;break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -34,111 +34,53 @@ button{width:100%;padding:15px;border:none;border-radius:8px;margin-top:12px;fon
 <input type="file" id="pdfFile" accept=".pdf">
 <label>الترجمة من لغة</label>
 <select id="fromLang">
-<option value="tr">التركية</option>
-<option value="ar">العربية</option>
-<option value="en">الإنجليزية</option>
-<option value="fr">الفرنسية</option>
-<option value="de">الألمانية</option>
-<option value="es">الإسبانية</option>
-<option value="it">الإيطالية</option>
-<option value="ru">الروسية</option>
-<option value="zh">الصينية</option>
-<option value="ja">اليابانية</option>
-<option value="ko">الكورية</option>
-<option value="pt">البرتغالية</option>
-<option value="fa">الفارسية</option>
-<option value="ur">الأردية</option>
-<option value="hi">الهندية</option>
-<option value="id">الإندونيسية</option>
-<option value="nl">الهولندية</option>
-<option value="sv">السويدية</option>
-<option value="pl">البولندية</option>
-<option value="uk">الأوكرانية</option>
+<option value="tr">التركية</option><option value="ar">العربية</option><option value="en">الإنجليزية</option><option value="fr">الفرنسية</option><option value="de">الألمانية</option><option value="es">الإسبانية</option><option value="it">الإيطالية</option><option value="ru">الروسية</option><option value="zh">الصينية</option><option value="ja">اليابانية</option><option value="ko">الكورية</option><option value="pt">البرتغالية</option><option value="fa">الفارسية</option>
 </select>
-<button class="btn-grey" id="swapBtn" type="button">تبديل اللغتين</button>
 <label>الترجمة إلى لغة</label>
 <select id="toLang">
-<option value="ar">العربية</option>
-<option value="tr">التركية</option>
-<option value="en">الإنجليزية</option>
-<option value="fr">الفرنسية</option>
-<option value="de">الألمانية</option>
-<option value="es">الإسبانية</option>
-<option value="it">الإيطالية</option>
-<option value="ru">الروسية</option>
-<option value="zh">الصينية</option>
-<option value="ja">اليابانية</option>
-<option value="ko">الكورية</option>
-<option value="pt">البرتغالية</option>
-<option value="fa">الفارسية</option>
-<option value="ur">الأردية</option>
-<option value="hi">الهندية</option>
-<option value="id">الإندونيسية</option>
-<option value="nl">الهولندية</option>
-<option value="sv">السويدية</option>
-<option value="pl">البولندية</option>
-<option value="uk">الأوكرانية</option>
+<option value="ar">العربية</option><option value="tr">التركية</option><option value="en">الإنجليزية</option><option value="fr">الفرنسية</option><option value="de">الألمانية</option><option value="es">الإسبانية</option><option value="it">الإيطالية</option><option value="ru">الروسية</option><option value="zh">الصينية</option><option value="ja">اليابانية</option><option value="ko">الكورية</option><option value="pt">البرتغالية</option><option value="fa">الفارسية</option>
 </select>
-<label>نطاق الصفحات - مثال 7-20 أو اتركه فارغا للكتاب كله</label>
-<input type="text" id="pageRange" placeholder="7-20">
-<label>ماذا تريد أن يترجم بالضبط؟</label>
-<textarea id="whatToTranslate" rows="3">ترجم الشرح وشرح القواعد وعناوين التمارين فقط. اترك التمارين نفسها والجمل والحوارات بالتركي زي ما هي. حافظ على ترتيب الكتاب وشكل الصفحات.</textarea>
 <button class="btn-red" id="translateBtn">ترجمة الكتاب</button>
 <div id="barWrap"><div id="bar">0%</div></div>
 <div id="status"></div>
-<button class="btn-black" id="downloadBtn">تحميل الكتاب PDF</button>
-<div class="row"><button class="btn-grey" id="copyBtn" type="button">نسخ الترجمة</button><button class="btn-grey" id="clearBtn" type="button">مسح الكل</button></div>
+<button class="btn-black" id="downloadBtn">تحميل نفس الكتاب مترجم PDF</button>
 </div>
 <div id="book"></div>
 </div>
 <script>
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-let pagesText = [];
-let allTranslated = "";
-document.getElementById('swapBtn').onclick = function(){
-let a = document.getElementById('fromLang');
-let b = document.getElementById('toLang');
-let t = a.value; a.value = b.value; b.value = t;
-};
-document.getElementById('clearBtn').onclick = function(){
-document.getElementById('book').innerHTML = '';
-pagesText = [];
-document.getElementById('status').textContent = '';
-document.getElementById('downloadBtn').style.display = 'none';
-document.getElementById('pdfFile').value = '';
-};
-document.getElementById('copyBtn').onclick = function(){
-if(!allTranslated){alert('لسه مفيش ترجمة');return;}
-navigator.clipboard.writeText(allTranslated);
-alert('تم النسخ');
-};
+let pagesData = [];
+let renderedImages = [];
 document.getElementById('pdfFile').addEventListener('change', async function(e){
 let file = e.target.files[0];
 if(!file) return;
-document.getElementById('status').textContent = 'جار تحميل الكتاب...';
+document.getElementById('status').textContent = 'جار تحميل نفس الكتاب...';
 let buf = await file.arrayBuffer();
 let pdf = await pdfjsLib.getDocument({data: buf}).promise;
-pagesText = [];
+pagesData = [];
+renderedImages = [];
 document.getElementById('book').innerHTML = '';
-let start = 1;
-let end = pdf.numPages;
-let r = document.getElementById('pageRange').value;
-if(r && r.includes('-')){
-let p = r.split('-');
-start = parseInt(p[0]);
-end = parseInt(p[1]);
-}
-for(let i = start; i <= end; i++){
+for(let i = 1; i <= pdf.numPages; i++){
 let page = await pdf.getPage(i);
+let viewport = page.getViewport({scale: 1.5});
+let canvas = document.createElement('canvas');
+canvas.width = viewport.width;
+canvas.height = viewport.height;
+await page.render({canvasContext: canvas.getContext('2d'), viewport: viewport}).promise;
+let imgUrl = canvas.toDataURL('image/jpeg', 0.9);
+renderedImages.push(imgUrl);
 let c = await page.getTextContent();
-let t = c.items.map(function(x){return x.str;}).join(' ');
-pagesText.push({num: i, text: t});
-let d = document.createElement('div');
-d.className = 'page';
-d.innerHTML = '<b>صفحة ' + i + '</b><div class="orig">' + t + '</div><div class="trans" id="t' + i + '">لم تتم الترجمة بعد</div>';
-document.getElementById('book').appendChild(d);
+let items = c.items.map(function(it){
+return {text: it.str, x: it.transform[4], y: it.transform[5], w: it.width, h: it.height};
+});
+pagesData.push({num: i, items: items, width: viewport.width, height: viewport.height});
+let wrap = document.createElement('div');
+wrap.className = 'pageWrap';
+wrap.id = 'wrap' + i;
+wrap.innerHTML = '<div class="pagenum">صفحة ' + i + '</div><img src="' + imgUrl + '">';
+document.getElementById('book').appendChild(wrap);
 }
-document.getElementById('status').textContent = 'تم تحميل ' + pagesText.length + ' صفحة. اضغط ترجمة الكتاب.';
+document.getElementById('status').textContent = 'تم تحميل ' + pagesData.length + ' صفحة من نفس الكتاب';
 });
 async function translateChunk(text, from, to){
 let url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text) + '&langpair=' + from + '|' + to;
@@ -146,38 +88,52 @@ let res = await fetch(url);
 let data = await res.json();
 return data.responseData.translatedText || text;
 }
+function isExplanation(text){
+return text.trim().length > 70;
+}
 document.getElementById('translateBtn').addEventListener('click', async function(){
-if(pagesText.length === 0){alert('ارفعي الكتاب الأول');return;}
+if(pagesData.length === 0){alert('ارفعي الكتاب الأول');return;}
 let from = document.getElementById('fromLang').value;
 let to = document.getElementById('toLang').value;
 document.getElementById('barWrap').style.display = 'block';
 document.getElementById('downloadBtn').style.display = 'none';
-allTranslated = "";
-let total = pagesText.length;
+let total = pagesData.length;
 for(let idx = 0; idx < total; idx++){
-let p = pagesText[idx];
-let el = document.getElementById('t' + p.num);
-el.textContent = 'جار الترجمة...';
+let p = pagesData[idx];
+let wrap = document.getElementById('wrap' + p.num);
 let pct = Math.round((idx / total) * 100);
 document.getElementById('bar').style.width = pct + '%';
 document.getElementById('bar').textContent = pct + '%';
-document.getElementById('status').textContent = 'جار ترجمة صفحة ' + p.num + ' من ' + total + ' ...';
+document.getElementById('status').textContent = 'جار ترجمة نفس الصفحة ' + p.num + ' من ' + total;
+let lines = {};
+p.items.forEach(function(it){
+let key = Math.round(it.y);
+if(!lines[key]) lines[key] = [];
+lines[key].push(it);
+});
+for(let key in lines){
+let group = lines[key];
+let full = group.map(function(g){return g.text;}).join(' ');
+if(!isExplanation(full)) continue;
+let first = group[0];
+let leftPct = (first.x / (p.width / 1.5)) * 100;
+let topPct = (1 - (first.y / (p.height / 1.5))) * 100;
 try{
-let txt = p.text.substring(0, 450);
-let tr = txt;
-if(txt.trim().length > 2){
-tr = await translateChunk(txt, from, to);
+let tr = await translateChunk(full.substring(0, 450), from, to);
+let ov = document.createElement('div');
+ov.className = 'overlay';
+ov.style.left = '2%';
+ov.style.right = '2%';
+ov.style.top = (topPct - 1) + '%';
+ov.textContent = tr;
+wrap.appendChild(ov);
+}catch(e){}
+await new Promise(function(r){setTimeout(r, 150);});
 }
-el.innerHTML = '<b>الترجمة:</b><br>' + tr;
-allTranslated += 'صفحة ' + p.num + '\n' + tr + '\n\n';
-}catch(e){
-el.textContent = 'حدث خطأ في الصفحة دي';
-}
-await new Promise(function(r){setTimeout(r, 400);});
 }
 document.getElementById('bar').style.width = '100%';
 document.getElementById('bar').textContent = '100%';
-document.getElementById('status').textContent = 'تمت ترجمة الكتاب بالكامل. دلوقتي ظهر زرار التحميل.';
+document.getElementById('status').textContent = 'تمت ترجمة نفس الكتاب';
 document.getElementById('downloadBtn').style.display = 'block';
 });
 document.getElementById('downloadBtn').addEventListener('click', function(){window.print();});
