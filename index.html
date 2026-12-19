@@ -1,75 +1,260 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en" dir="ltr"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ms-Silla | Book Translator</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{color:#46260f;font-family:Inter,sans-serif;min-height:100vh;background:#f7ecd7 url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&w=1200&auto=format&fit=crop") center/cover fixed}
-body:before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,rgba(251,243,226,.97),rgba(251,243,226,.94) 72%,rgba(251,243,226,.55));z-index:0}
+body{font-family:Inter,sans-serif;color:#46260f;background:#f7ecd7 url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&w=1200&auto=format&fit=crop") center/cover fixed;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,rgba(251,243,226,.97),rgba(251,243,226,.94) 72%,rgba(251,243,226,.55))}
 header,main{position:relative;z-index:1}
-h1,h2,.logoName,.stepTitle{font-family:"Playfair Display",serif}
-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #ecdcc0;background:rgba(253,248,236,.96);position:sticky;top:0;z-index:10}
-.brand{display:flex;align-items:center;gap:11px;cursor:pointer;background:none;border:none;text-align:left}
-.emblem{width:56px;height:56px;border:1.6px solid #b98d4f;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#fff8e6,#f3e2ba);flex:none;box-shadow:inset 0 0 0 4px #fdf8ec,inset 0 0 0 5px #d9bc82}
-.logoName{font-size:30px;font-weight:700;line-height:.95;color:#4a2410}
-.logoName small{display:block;font-family:Inter;font-size:8px;letter-spacing:3.5px;color:#a5814a;margin-top:4px;text-align:center}
-.headRight{display:flex;align-items:center;gap:12px}
-.burger{background:none;border:none;cursor:pointer;padding:4px}
+h1,h2,.logo,.st{font-family:"Playfair Display",serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:rgba(253,248,236,.96);border-bottom:1px solid #ecdcc0;position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:11px;background:none;border:none;cursor:pointer;text-align:left}
+.emblem{width:56px;height:56px;border:1.6px solid #b98d4f;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#fff8e6,#f3e2ba);box-shadow:inset 0 0 0 4px #fdf8ec,inset 0 0 0 5px #d9bc82;flex:none}
+.logo{font-size:30px;font-weight:700;color:#4a2410;line-height:.95}
+.logo small{display:block;font-family:Inter;font-size:8px;letter-spacing:3.5px;color:#a5814a;text-align:center;margin-top:4px}
+.right{display:flex;align-items:center;gap:12px}
+.globe{position:relative}.globe svg{position:absolute;left:12px;top:50%;transform:translateY(-50%)}
+#siteLang{width:138px;padding:11px 10px 11px 40px;border:1px solid #dcc69e;border-radius:11px;background:#fffef9;font-size:15px}
+.burger{background:none;border:none;cursor:pointer}
 main{max-width:620px;margin:auto;padding:26px 16px 30px}
-.page{display:none}.page.active{display:block}
-.orn{display:flex;align-items:center;justify-content:center;gap:10px;color:#b98d4f}
+.page{display:none}.page.on{display:block}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px}
 .orn:before,.orn:after{content:"";height:1px;width:70px;background:#d9bc82}
-.diamond{width:7px;height:7px;background:#b98d4f;transform:rotate(45deg);display:inline-block}
-h1{text-align:center;font-size:54px;font-weight:600;color:#5a2d10;line-height:1.05;margin:10px 0 6px}
-h2{font-size:38px;color:#5a2d10;text-align:center;margin:10px 0 18px}
-.sub{text-align:center;font-family:"Playfair Display",serif;font-size:22px;color:#5d3d22;line-height:1.35;margin:8px 0 24px}
-.card{background:rgba(255,253,246,.97);border:1px solid #e9d8b8;border-radius:26px;padding:24px 20px;box-shadow:0 16px 38px rgba(90,60,25,.14)}
-.stepHead{display:flex;align-items:center;gap:13px;margin:4px 0 16px}
-.num{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8a4d1d,#4a2410);color:#f7e8c8;display:flex;align-items:center;justify-content:center;font-family:"Playfair Display",serif;font-size:23px;flex:none;border:2px solid #d9bc82}
-.stepTitle{font-size:29px;font-weight:600}
-.pdfTag{margin-left:auto;font-family:"Playfair Display",serif;color:#7d5a33}
+.dia{width:7px;height:7px;background:#b98d4f;transform:rotate(45deg)}
+h1{text-align:center;font-size:54px;color:#5a2d10;margin:10px 0 6px}
+h2{text-align:center;font-size:38px;color:#5a2d10;margin:10px 0 18px}
+.sub{text-align:center;font-family:"Playfair Display",serif;font-size:22px;color:#5d3d22;margin:10px 0 24px;line-height:1.35}
+.card,.info{background:rgba(255,253,246,.97);border:1px solid #e9d8b8;border-radius:26px;padding:24px 20px;box-shadow:0 16px 38px rgba(90,60,25,.14)}
+.info{line-height:1.85;color:#5d4630}
+.info h3{font-family:"Playfair Display",serif;color:#4a2410;font-size:23px;margin:20px 0 6px}
+.head{display:flex;align-items:center;gap:13px;margin:4px 0 16px}
+.num{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8a4d1d,#4a2410);color:#f7e8c8;display:flex;align-items:center;justify-content:center;font-family:"Playfair Display",serif;font-size:23px;border:2px solid #d9bc82;flex:none}
+.st{font-size:29px;font-weight:600}
+.pdf{margin-left:auto;font-family:"Playfair Display",serif;color:#7d5a33}
 .drop{border:1.8px dashed #c9a86a;border-radius:16px;text-align:center;padding:26px 12px;background:#fdf8ec}
-.drop .big{font-family:"Playfair Display",serif;font-size:24px;font-weight:600;margin-top:8px}
-.drop .or{font-family:"Playfair Display",serif;margin:2px 0 10px}
-.browse{background:#fffdf6;border:1.4px solid #b98d4f;color:#46260f;border-radius:10px;padding:9px 26px;font-size:16px;cursor:pointer;font-family:"Playfair Display",serif}
+.big{font-family:"Playfair Display",serif;font-size:24px;font-weight:600;margin:8px 0 2px}
+.btn{background:#fffdf6;border:1.4px solid #b98d4f;border-radius:10px;padding:9px 26px;font-size:16px;cursor:pointer;font-family:"Playfair Display",serif;color:#46260f;margin-top:10px}
 .max{margin-top:12px;color:#7d6446;font-size:14px}
-.fieldLabel{font-family:"Playfair Display",serif;font-size:18px;margin:16px 0 7px}
+.lab{font-family:"Playfair Display",serif;font-size:18px;margin:16px 0 7px}
 input,textarea{width:100%;padding:14px 15px;border:1px solid #dcc69e;border-radius:12px;background:#fffef9;font-size:16px;font-family:Inter;color:#46260f}
-textarea{min-height:88px;resize:vertical}
-.langBox{position:relative}
-.langBox>svg{position:absolute;left:13px;top:50%;transform:translateY(-50%)}
-.langBox input{padding-left:42px}
-#siteLang{width:138px;padding:11px 12px 11px 40px;border-radius:11px;font-size:15px}
+textarea{min-height:88px}
+.box{position:relative}.box svg{position:absolute;left:13px;top:50%;transform:translateY(-50%)}
+.box input{padding-left:42px}
 .swapWrap{text-align:center;margin:10px 0 2px}
 .swap{width:47px;height:47px;border-radius:50%;border:1.6px solid #c9a86a;background:#fdf6e3;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
-.customHead{display:flex;align-items:center;gap:12px;margin:26px 0 8px}
-.iconCircle{width:43px;height:43px;border-radius:50%;background:#f7ecd4;display:flex;align-items:center;justify-content:center;flex:none}
-.styleRow{display:flex;align-items:center;gap:12px;margin-top:20px}
-.styleRow .fieldLabel{margin:0;white-space:nowrap}
+.ic{width:43px;height:43px;border-radius:50%;background:#f7ecd4;display:flex;align-items:center;justify-content:center;flex:none}
+.segRow{display:flex;align-items:center;gap:12px;margin-top:20px}
 .seg{flex:1;display:flex;border:1.4px solid #c9a86a;border-radius:12px;overflow:hidden}
-.seg button{flex:1;padding:13px 4px;border:none;background:#fffdf6;font-size:16px;cursor:pointer;font-family:"Playfair Display",serif;color:#46260f}
-.seg button.active{background:linear-gradient(180deg,#7a3f16,#4a2410);color:#f7e8c8}
-.switchRow{display:flex;justify-content:space-between;align-items:center;margin-top:22px;font-family:"Playfair Display",serif;font-size:18px}
-.switch{position:relative;width:58px;height:33px;flex:none}
-.switch input{display:none}
+.seg button{flex:1;padding:13px;border:none;background:#fffdf6;font-size:16px;cursor:pointer;font-family:"Playfair Display",serif}
+.seg button.on{background:linear-gradient(180deg,#7a3f16,#4a2410);color:#f7e8c8}
+.swRow{display:flex;justify-content:space-between;align-items:center;margin-top:22px;font-family:"Playfair Display",serif;font-size:18px}
+.switch{position:relative;width:58px;height:33px}.switch input{display:none}
 .track{position:absolute;inset:0;background:#d9c9a8;border-radius:99px;cursor:pointer;transition:.25s}
-.track:before{content:"";position:absolute;width:27px;height:27px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.25s;box-shadow:0 2px 6px rgba(0,0,0,.25)}
-.switch input:checked + .track{background:#5a2d10}
-.switch input:checked + .track:before{transform:translateX(25px)}
-.bigBtn{width:100%;margin-top:24px;padding:18px;border:none;border-radius:14px;background:linear-gradient(180deg,#7a3f16,#47260f);color:#fdf3dc;font-family:"Playfair Display",serif;font-size:25px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:14px}
-.bigBtn:disabled{opacity:.55}
-.bigBtn .arrow{margin-left:auto;display:flex}
+.track:before{content:"";position:absolute;width:27px;height:27px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.25s}
+.switch input:checked+.track{background:#5a2d10}
+.switch input:checked+.track:before{transform:translateX(25px)}
+.go{width:100%;margin-top:24px;padding:18px;border:none;border-radius:14px;background:linear-gradient(180deg,#7a3f16,#47260f);color:#fdf3dc;font-family:"Playfair Display",serif;font-size:25px;cursor:pointer}
+.go:disabled{opacity:.55}
 #status{text-align:center;color:#7d6446;margin-top:15px;line-height:1.7}
 #result{display:none;white-space:pre-wrap;line-height:1.95;background:#fffdf6;border:1px solid #e7d9bd;border-radius:16px;padding:20px;margin-top:20px}
-.downloadRow{display:none;gap:10px;margin-top:16px}
-.downloadRow button{flex:1;padding:15px;border-radius:12px;border:1.4px solid #b98d4f;background:#fffdf6;font-family:"Playfair Display",serif;font-size:17px;cursor:pointer;color:#46260f}
-.features{display:flex;justify-content:space-around;text-align:center;margin-top:30px;gap:8px}
-.features div{flex:1}
-.features .iconCircle{margin:0 auto 9px;width:58px;height:58px;border:1.4px solid #d9bc82;background:#fdf8ec}
-.features b{font-family:"Playfair Display",serif;font-size:16px;display:block}
-.features span{font-size:12.5px;color:#7d6446}
-.trusted{display:flex;align-items:center;justify-content:center;gap:12px;font-family:"Playfair Display",serif;font-style:italic;color:#
+.dl{display:none;gap:10px;margin-top:16px}.dl button{flex:1;padding:15px;border-radius:12px;border:1.4px solid #b98d4f;background:#fffdf6;font-family:"Playfair Display",serif;font-size:17px;cursor:pointer}
+.feat{display:flex;text-align:center;margin-top:30px;gap:8px}.feat div{flex:1}
+.feat .ic{margin:0 auto 9px;width:58px;height:58px;border:1.4px solid #d9bc82;background:#fdf8ec}
+.feat b{font-family:"Playfair Display",serif;display:block}.feat span{font-size:12.5px;color:#7d6446}
+.copy{text-align:center;color:#7d6446;font-size:13px;margin-top:16px;line-height:1.7}
+.step{display:flex;gap:14px;margin:16px 0}
+.saved{border:1px solid #e7d9bd;border-radius:16px;padding:16px;margin:14px 0;background:#fffef9}
+.saved p{white-space:pre-wrap;max-height:150px;overflow:auto;margin:8px 0}
+#ov{display:none;position:fixed;inset:0;background:rgba(60,38,16,.45);z-index:40}
+#drawer{position:fixed;top:0;left:-340px;width:322px;max-width:87vw;height:100%;background:linear-gradient(180deg,#fdf8ec,#f9efdb);z-index:50;transition:.32s;padding:22px 20px;border-radius:0 26px 26px 0;overflow:auto}
+#drawer.on{left:0}
+[dir=rtl] #drawer{left:auto;right:-340px;border-radius:26px 0 0 26px}
+[dir=rtl] #drawer.on{right:0}
+.dtop{display:flex;justify-content:space-between}
+.x{background:none;border:none;cursor:pointer}
+.div{display:flex;align-items:center;gap:10px;margin:20px 0 8px}
+.div:before,.div:after{content:"";flex:1;height:1px;background:#e0cda6}
+#drawer a{display:flex;align-items:center;gap:15px;padding:13px 12px;color:#46260f;text-decoration:none;font-family:"Playfair Display",serif;font-size:24px;border-radius:14px}
+#drawer a.on{background:#f6e8cb}
+.slab{display:flex;align-items:center;gap:12px;font-family:"Playfair Display",serif;font-size:20px;margin:8px 0 12px}
+#drawerLang{border-radius:99px}
+@media(max-width:430px){h1{font-size:44px}.logo{font-size:23px}#siteLang{width:116px}.st{font-size:24px}}
+</style></head><body>
+<datalist id="langs"></datalist>
+<div id="ov" onclick="menu(false)"></div>
+<nav id="drawer">
+<div class="dtop"><button class="brand" onclick="show('about')"><span class="emblem" id="logo1"></span><span class="logo">Ms-Silla<small>BOOK TRANSLATOR</small></span></button>
+<button class="x" onclick="menu(false)"><svg width="22" height="22" viewBox="0 0 24 24" stroke="#46260f" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<div class="div"><span class="dia"></span></div>
+<a href="#" id="n-home" class="on" onclick="show('home');return false"><span class="ic" data-icon="home"></span><span data-en="Home">Home</span></a>
+<a href="#" id="n-how" onclick="show('how');return false"><span class="ic" data-icon="gear"></span><span data-en="How It Works">How It Works</span></a>
+<a href="#" id="n-mine" onclick="show('mine');return false"><span class="ic" data-icon="book"></span><span data-en="My Translations">My Translations</span></a>
+<a href="#" id="n-about" onclick="show('about');return false"><span class="ic" data-icon="info"></span><span data-en="About">About</span></a>
+<a href="#" id="n-help" onclick="show('help');return false"><span class="ic" data-icon="help"></span><span data-en="Help and FAQ">Help and FAQ</span></a>
+<div class="div"><span class="dia"></span></div>
+<div class="slab"><span data-icon="globe"></span><span data-en="Site Language">Site Language</span></div>
+<div class="box"><span data-icon="globe2"></span><input id="drawerLang" list="langs" value="English"></div>
+<p class="copy">© 2026 Ms-Silla<br><span data-en="All rights reserved.">All rights reserved.</span></p>
+</nav>
+<header>
+<button class="brand" onclick="show('about')"><span class="emblem" id="logo2"></span><span class="logo">Ms-Silla<small>BOOK TRANSLATOR</small></span></button>
+<div class="right"><div class="globe"><span data-icon="globe2"></span><input id="siteLang" list="langs" value="English"></div>
+<button class="burger" onclick="menu(true)"><svg width="27" height="20" viewBox="0 0 26 20"><path d="M1 2h24M1 10h24M1 18h24" stroke="#46260f" stroke-width="2.3" stroke-linecap="round"/></svg></button></div>
+</header>
+<main>
+<section class="page on" id="p-home">
+<div class="orn"><span class="dia"></span></div><h1 data-en="Book Translator">Book Translator</h1><div class="orn"><span class="dia"></span></div>
+<p class="sub"><span data-en="Translate your favorite books,">Translate your favorite books,</span><br><span data-en="chapter by chapter">chapter by chapter</span></p>
+<div class="card">
+<div class="head"><div class="num">1</div><div class="st" data-en="Upload your book (PDF)">Upload your book (PDF)</div><div class="pdf">PDF</div></div>
+<div class="drop"><span data-icon="upload"></span><div class="big" id="fileName" data-en="Drop your file here">Drop your file here</div>
+<div data-en="or">or</div><button class="btn" onclick="document.getElementById('pdf').click()" data-en="Browse files">Browse files</button>
+<div class="max" data-en="Max file size: 50 MB">Max file size: 50 MB</div><input type="file" id="pdf" accept="application/pdf" hidden></div>
+<div class="head" style="margin-top:28px"><div class="num">2</div><div class="st" data-en="Book Language">Book Language</div></div>
+<div class="lab" data-en="Book Language">Book Language</div>
+<div class="box"><span data-icon="search"></span><input id="fromLang" list="langs" value="Turkish"></div>
+<div class="swapWrap"><button class="swap" onclick="swap()"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#8a6535" stroke-width="2" stroke-linecap="round"><path d="M4 8h13m0 0-3.5-3.5M17 8l-3.5 3.5M20 16H7m0 0 3.5 3.5M7 16l3.5-3.5"/></svg></button></div>
+<div class="lab" data-en="Translate To">Translate To</div>
+<div class="box"><span data-icon="search"></span><input id="toLang" list="langs" value="Arabic"></div>
+<div class="lab" data-en="Page Range">Page Range</div><input id="pages" placeholder="e.g. 1-20">
+<div class="head" style="margin-top:26px"><span class="ic" data-icon="sliders"></span><div class="st" data-en="Customize">Customize</div></div>
+<div class="lab" style="margin-top:0" data-en="How do you want it translated?">How do you want it translated?</div>
+<textarea id="custom"></textarea>
+<div class="lab">Gemini API Key</div><input id="apiKey" type="password">
+<p style="color:#7d6446;font-size:13px;margin-top:7px" data-en="With the key, your instructions are followed exactly.">With the key, your instructions are followed exactly.</p>
+<div class="segRow"><div class="lab" style="margin:0" data-en="Translation Style:">Translation Style:</div>
+<div class="seg"><button id="lit" class="on" onclick="setStyle('Literary')" data-en="Literary">Literary</button><button id="sim" onclick="setStyle('Simple')" data-en="Simple">Simple</button></div></div>
+<div class="swRow"><span data-en="Keep character names">Keep character names</span><label class="switch"><input type="checkbox" id="keep" checked><span class="track"></span></label></div>
+<button class="go" id="goBtn" onclick="translateBook()" data-en="Translate Book">Translate Book</button>
+<p id="status"></p>
+<div class="dl" id="dl"><button onclick="download()" data-en="Download">Download</button><button onclick="window.print()" data-en="Save as PDF">Save as PDF</button></div>
+<div id="result"></div></div>
+<div class="feat">
+<div><div class="ic" data-icon="book"></div><b data-en="Accurate and Natural">Accurate and Natural</b><span data-en="Preserves tone and style">Preserves tone and style</span></div>
+<div><div class="ic" data-icon="shield"></div><b data-en="Private and Secure">Private and Secure</b><span data-en="Your files stay yours">Your files stay yours</span></div>
+<div><div class="ic" data-icon="chapters"></div><b data-en="Chapter by Chapter">Chapter by Chapter</b><span data-en="Perfect for long books">Perfect for long books</span></div></div>
+<p class="copy" data-en="Trusted by readers and authors worldwide">Trusted by readers and authors worldwide</p>
+</section>
+<section class="page" id="p-how"><div class="orn"><span class="dia"></span></div><h2 data-en="How It Works">How It Works</h2><div class="info" id="howBox"></div></section>
+<section class="page" id="p-mine"><div class="orn"><span class="dia"></span></div><h2 data-en="My Translations">My Translations</h2><div class="info"><div id="saved"></div></div></section>
+<section class="page" id="p-about"><div class="orn"><span class="dia"></span></div><h2 data-en="About">About</h2>
+<div class="info" style="text-align:center"><h3 style="font-size:32px">Ms-Silla</h3><p data-en="Book Translator">Book Translator</p>
+<p data-en="Ms-Silla was made for readers who love books in other languages. Upload your book, choose your language, and read it chapter by chapter in the style you like.">Ms-Silla was made for readers who love books in other languages. Upload your book, choose your language, and read it chapter by chapter in the style you like.</p>
+<p>© 2026 Ms-Silla. <span data-en="All rights reserved.">All rights reserved.</span></p></div></section>
+<section class="page" id="p-help"><div class="orn"><span class="dia"></span></div><h2 data-en="Help and FAQ">Help and FAQ</h2><div class="info" id="helpBox"></div></section>
+<p class="copy">© 2026 Ms-Silla. <span data-en="All rights reserved.">All rights reserved.</span></p>
+</main>
+<script>
+var CODES={English:"en",Arabic:"ar",Turkish:"tr",Spanish:"es",French:"fr",German:"de",Italian:"it",Portuguese:"pt",Russian:"ru",Chinese:"zh",Japanese:"ja",Korean:"ko",Hindi:"hi",Urdu:"ur",Persian:"fa",Pashto:"ps",Kurdish:"ku",Dutch:"nl",Polish:"pl",Swedish:"sv",Norwegian:"no",Danish:"da",Finnish:"fi",Icelandic:"is",Greek:"el",Hebrew:"he",Indonesian:"id",Malay:"ms",Thai:"th",Vietnamese:"vi",Ukrainian:"uk",Romanian:"ro",Hungarian:"hu",Czech:"cs",Slovak:"sk",Bulgarian:"bg",Croatian:"hr",Serbian:"sr",Bosnian:"bs",Slovenian:"sl",Macedonian:"mk",Albanian:"sq",Estonian:"et",Latvian:"lv",Lithuanian:"lt",Irish:"ga",Welsh:"cy",Basque:"eu",Catalan:"ca",Galician:"gl",Maltese:"mt",Bengali:"bn",Tamil:"ta",Telugu:"te",Malayalam:"ml",Kannada:"kn",Marathi:"mr",Gujarati:"gu",Punjabi:"pa",Nepali:"ne",Sinhala:"si",Khmer:"km",Lao:"lo",Burmese:"my",Georgian:"ka",Armenian:"hy",Azerbaijani:"az",Kazakh:"kk",Uzbek:"uz",Kyrgyz:"ky",Tajik:"tg",Turkmen:"tk",Mongolian:"mn",Swahili:"sw",Amharic:"am",Hausa:"ha",Yoruba:"yo",Igbo:"ig",Zulu:"zu",Somali:"so",Afrikaans:"af",Filipino:"tl",Javanese:"jw",Latin:"la",Esperanto:"eo",Yiddish:"yi",Maori:"mi",Samoan:"sm",Corsican:"co",Uyghur:"ug",Sindhi:"sd",Sanskrit:"sa",Hmong:"hmn",Tatar:"tt",Cantonese:"yue",Hawaiian:"haw",Quechua:"qu",Guarani:"gn",Wolof:"wo",Fijian:"fj",Tongan:"to"};
+var AR={"Home":"الرئيسية","How It Works":"ازاي بيشتغل","My Translations":"ترجماتي","About":"عن الموقع","Help and FAQ":"مساعدة وأسئلة شائعة","Site Language":"لغة الموقع","All rights reserved.":"جميع الحقوق محفوظة.","Book Translator":"مترجم الكتب","Translate your favorite books,":"ترجمي كتبك المفضلة،","chapter by chapter":"فصل فصل","Upload your book (PDF)":"ارفعي الكتاب (PDF)","Drop your file here":"اسحبي الملف هنا","or":"أو","Browse files":"اختاري ملف","Max file size: 50 MB":"أقصى حجم: 50 ميجا","Book Language":"لغة الكتاب","Translate To":"الترجمة إلى","Page Range":"نطاق الصفحات","Customize":"تخصيص","How do you want it translated?":"عايزة الترجمة تبقى ازاي؟","With the key, your instructions are followed exactly.":"بالمفتاح، تعليماتك هتتنفذ بالحرف.","Translation Style:":"أسلوب الترجمة:","Literary":"أدبي","Simple":"بسيط","Keep character names":"الحفاظ على أسماء الشخصيات","Translate Book":"ترجمة الكتاب","Download":"تنزيل","Save as PDF":"حفظ PDF","Accurate and Natural":"دقيقة وطبيعية","Preserves tone and style":"بتحافظ على الأسلوب","Private and Secure":"خصوصية وأمان","Your files stay yours":"ملفاتك بتاعتك","Chapter by Chapter":"فصل فصل","Perfect for long books":"مثالي للكتب الطويلة","Trusted by readers and authors worldwide":"موثوق من القراء والكتاب حول العالم","Ms-Silla was made for readers who love books in other languages. Upload your book, choose your language, and read it chapter by chapter in the style you like.":"اتعمل عشان اللي بيحبوا الكتب بلغات تانية. ارفعي كتابك واختاري لغتك واقريه فصل فصل بالأسلوب اللي يعجبك.","Upload your book":"ارفعي كتابك","Choose a PDF file from your phone, up to 50 MB.":"اختاري ملف PDF من موبايلك، لحد 50 ميجا.","Choose the languages":"اختاري اللغات","Pick the book language and the language you want, search by name.":"اختاري لغة الكتاب واللغة اللي عايزاها، ودوري بالاسم.","Choose the pages":"اختاري الصفحات","Write a page range like 1-20, or leave it empty for the whole book.":"اكتبي نطاق صفحات زي 1-20، أو سيبيه فاضي للكتاب كله.","Customize it":"خصصيها","Write how you want the translation, choose Literary or Simple, and keep character names.":"اكتبي عايزة الترجمة ازاي، واختاري أدبي أو بسيط، وحافظي على أسماء الشخصيات.","Translate and download":"ترجمي ونزلي","Press Translate Book, wait page by page, then download your translation.":"دوسي ترجمة الكتاب، واستني صفحة صفحة، وبعدين نزلي الترجمة.","Why is my file not uploading?":"ليه الملف مش بيترفع؟","Make sure the file is PDF and smaller than 50 MB.":"اتأكدي إن الملف PDF وأصغر من 50 ميجا.","Why is the translation empty?":"ليه الترجمة فاضية؟","Some PDFs are scanned pictures with no real text inside. Try another copy of the book, or a smaller page range.":"في ملفات PDF صور ممسوحة مفيهاش نص حقيقي. جربي نسخة تانية أو صفحات أقل.","How do I translate only some pages?":"ازاي أترجم صفحات معينة بس؟","Write the range in Page Range, for example 1-20. Leave it empty to translate the whole book.":"اكتبي النطاق في خانة الصفحات، مثلا 1-20. وسيبيها فاضية للكتاب كله.","What is Literary and Simple?":"يعني ايه أدبي وبسيط؟","Literary is formal and elegant, like published novels. Simple is easy and clear.":"الأدبي فخم زي الروايات المنشورة. والبسيط سهل وواضح.","What does Keep character names do?":"الحفاظ على أسماء الشخصيات بيعمل ايه؟","It keeps the character names as they are, without changing or translating them.":"بيخلي أسماء الشخصيات زي ما هي، من غير تغيير أو ترجمة.","Where are my translations saved?":"ترجماتي بتتحفظ فين؟","In My Translations, on this phone and this browser.":"في ترجماتي، على الموبايل والمتصفح ده.","How do I change the site language?":"ازاي أغير لغة الموقع؟","Use the globe at the top, or Site Language inside the menu, and search for your language.":"استخدمي علامة العالم فوق، أو لغة الموقع جوه القايمة، ودوري على لغتك.","No translations yet.":"لسه مفيش ترجمات.","Delete":"حذف"};
+var HOW=[["Upload your book","Choose a PDF file from your phone, up to 50 MB."],["Choose the languages","Pick the book language and the language you want, search by name."],["Choose the pages","Write a page range like 1-20, or leave it empty for the whole book."],["Customize it","Write how you want the translation, choose Literary or Simple, and keep character names."],["Translate and download","Press Translate Book, wait page by page, then download your translation."]];
+var HELP=[["Why is my file not uploading?","Make sure the file is PDF and smaller than 50 MB."],["Why is the translation empty?","Some PDFs are scanned pictures with no real text inside. Try another copy of the book, or a smaller page range."],["How do I translate only some pages?","Write the range in Page Range, for example 1-20. Leave it empty to translate the whole book."],["What is Literary and Simple?","Literary is formal and elegant, like published novels. Simple is easy and clear."],["What does Keep character names do?","It keeps the character names as they are, without changing or translating them."],["Where are my translations saved?","In My Translations, on this phone and this browser."],["How do I change the site language?","Use the globe at the top, or Site Language inside the menu, and search for your language."]];
+document.getElementById("howBox").innerHTML=HOW.map(function(s,i){return '<div class="step"><div class="num">'+(i+1)+'</div><div><b data-en="'+s[0]+'">'+s[0]+'</b><br><span data-en="'+s[1]+'">'+s[1]+'</span></div></div>'}).join("");
+document.getElementById("helpBox").innerHTML=HELP.map(function(s){return '<h3 data-en="'+s[0]+'">'+s[0]+'</h3><p data-en="'+s[1]+'">'+s[1]+'</p>'}).join("");
+var LOGO='<svg width="42" height="42" viewBox="0 0 48 48"><path d="M11 39c-4.5-5-5.5-12.5-3.5-20M37 39c4.5-5 5.5-12.5 3.5-20" fill="none" stroke="#b98d4f" stroke-width="2" stroke-linecap="round"/><path d="M24 15c-3-2.6-7.5-3.2-12-2.4v18c4.5-.8 9-.2 12 2.4 3-2.6 7.5-3.2 12-2.4v-18c-4.5-.8-9-.2-12 2.4z" fill="#6b3410"/><path d="M24 15v18" stroke="#f7e8c8" stroke-width="1.7"/></svg>';
+document.getElementById("logo1").innerHTML=LOGO;document.getElementById("logo2").innerHTML=LOGO;
+var I={
+home:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a6535" stroke-width="1.9"><path d="M4 11l8-7 8 7v9H14v-6h-4v6H4z"/></svg>',
+gear:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a6535" stroke-width="1.9"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.5 5.5l2 2M16.5 16.5l2 2M18.5 5.5l-2 2M7.5 16.5l-2 2" stroke-linecap="round"/></svg>',
+book:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a6535" stroke-width="1.9"><path d="M12 6C10 4.4 6.5 4 3 4.6v14c3.5-.6 7-.2 9 1.4 2-1.6 5.5-2 9-1.4v-14C17.5 4 14 4.4 12 6z"/><path d="M12 6v14"/></svg>',
+info:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a6535" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h0" stroke-linecap="round"/></svg>',
+help:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a6535" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.6V14M12 17h0" stroke-linecap="round"/></svg>',
+globe:'<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#8a6535" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></svg>',
+globe2:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a6535" stroke-width="1.7" style="position:absolute;left:12px;top:50%;transform:translateY(-50%)"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></svg>',
+search:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#8a6535" stroke-width="2" style="position:absolute;left:13px;top:50%;transform:translateY(-50%)"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>',
+upload:'<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#8a6535" stroke-width="1.5"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M12 17v-6m0 0-2.5 2.5M12 11l2.5 2.5" stroke-linecap="round"/></svg>',
+sliders:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#8a6535" stroke-width="1.9"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h13" stroke-linecap="round"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18.5" cy="17" r="2"/></svg>',
+shield:'<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#8a6535" stroke-width="1.7"><path d="M12 3l7 2.6v6c0 4.6-3 7.7-7 9.4-4-1.7-7-4.8-7-9.4v-6z"/><path d="M9 12l2.2 2.2L15.5 10" stroke-linecap="round"/></svg>',
+chapters:'<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#8a6535" stroke-width="1.7"><rect x="4" y="4" width="7" height="16" rx="1"/><rect x="13" y="4" width="7" height="16" rx="1"/></svg>'};
+document.querySelectorAll("[data-icon]").forEach(function(e){e.innerHTML=I[e.dataset.icon]});
+document.getElementById("langs").innerHTML=Object.keys(CODES).map(function(n){return '<option value="'+n+'">'}).join("");
+var file=null,style="Literary",last="",lastTitle="Ms-Silla",curLang="en";
+function codeOf(n){return CODES[n]||"en"}
+function menu(o){document.getElementById("drawer").classList.toggle("on",o);document.getElementById("ov").style.display=o?"block":"none"}
+function show(n){document.querySelectorAll(".page").forEach(function(p){p.classList.remove("on")});document.getElementById("p-"+n).classList.add("on");
+document.querySelectorAll("#drawer a").forEach(function(a){a.classList.remove("on")});document.getElementById("n-"+n).classList.add("on");
+if(n==="mine")renderSaved();menu(false);window.scrollTo(0,0)}
+function swap(){var a=document.getElementById("fromLang"),b=document.getElementById("toLang"),t=a.value;a.value=b.value;b.value=t}
+function setStyle(s){style=s;document.getElementById("lit").classList.toggle("on",s==="Literary");document.getElementById("sim").classList.toggle("on",s==="Simple")}
+document.getElementById("pdf").onchange=function(e){file=e.target.files[0];if(file)document.getElementById("fileName").textContent=file.name};
+document.getElementById("apiKey").value=localStorage.getItem("msKey")||"";
+document.getElementById("apiKey").onchange=function(){localStorage.setItem("msKey",this.value.trim())};
+async function applyLang(name){
+ if(!CODES[name])return;
+ var code=CODES[name];curLang=code;
+ document.getElementById("siteLang").value=name;document.getElementById("drawerLang").value=name;
+ document.documentElement.lang=code;
+ document.documentElement.dir=["ar","ur","fa","ps","he","yi","ug","sd"].includes(code)?"rtl":"ltr";
+ var els=document.querySelectorAll("[data-en]");
+ if(code==="en"){els.forEach(function(e){e.textContent=e.dataset.en});return}
+ if(code==="ar"){els.forEach(function(e){e.textContent=AR[e.dataset.en]||e.dataset.en});return}
+ var cache={};try{cache=JSON.parse(localStorage.getItem("ui_"+code)||"{}")}catch(e){}
+ var need=[];els.forEach(function(e){if(!cache[e.dataset.en]&&!need.includes(e.dataset.en))need.push(e.dataset.en)});
+ for(var i=0;i<need.length;i++){
+  try{var d=await(await fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(need[i])+"&langpair=en|"+code)).json();
+  if(d.responseData.translatedText)cache[need[i]]=d.responseData.translatedText}catch(e){}
+ }
+ try{localStorage.setItem("ui_"+code,JSON.stringify(cache))}catch(e){}
+ if(curLang!==code)return;
+ els.forEach(function(e){e.textContent=cache[e.dataset.en]||e.dataset.en});
+}
+["siteLang","drawerLang"].forEach(function(id){
+ var el=document.getElementById(id);
+ el.addEventListener("input",function(){applyLang(el.value)});
+ el.addEventListener("change",function(){applyLang(el.value)});
+});
+function renderSaved(){
+ var list=[];try{list=JSON.parse(localStorage.getItem("msList")||"[]")}catch(e){}
+ document.getElementById("saved").innerHTML=list.length?list.map(function(it,i){
+  return '<div class="saved"><b>'+it.title+'</b><br><small>'+it.langs+" - "+it.date+'</small><p>'+it.text.replace(/</g,"&lt;")+'</p><button class="btn" onclick="delSaved('+i+')">'+(curLang==="ar"?"حذف":"Delete")+'</button></div>'}).join("")
+  :'<p style="text-align:center">'+(curLang==="ar"?"لسه مفيش ترجمات.":"No translations yet.")+'</p>';
+}
+function delSaved(i){var l=JSON.parse(localStorage.getItem("msList")||"[]");l.splice(i,1);localStorage.setItem("msList",JSON.stringify(l));renderSaved()}
+function download(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([last],{type:"text/plain;charset=utf-8"}));a.download=lastTitle+".txt";a.click()}
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+async function trNormal(c,f,t){for(var a=0;a<3;a++){try{var d=await(await fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(c)+"&langpair="+f+"|"+t)).json();
+if(d.responseData.translatedText)return d.responseData.translatedText}catch(e){}await sleep(1200)}return c}
+async function trAI(text,fn,tn,key){
+ var custom=document.getElementById("custom").value.trim(),keep=document.getElementById("keep").checked;
+ var prompt="Translate this book text from "+fn+" to "+tn+". Style: "+style+". "+(keep?"Keep character names exactly. ":"")+(custom?"Reader instructions, follow exactly: "+custom+". ":"")+"Translate everything, no summary, no explanations, only the translation.\n\n"+text;
+ var r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key="+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
+ var d=await r.json();
+ if(d.error)throw new Error(d.error.message);
+ return d.candidates[0].content.parts.map(function(p){return p.text}).join("");
+}
+async function translateBook(){
+ if(!file)return alert("Choose a PDF first");
+ var fn=document.getElementById("fromLang").value,tn=document.getElementById("toLang").value;
+ var key=document.getElementById("apiKey").value.trim(),btn=document.getElementById("goBtn"),st=document.getElementById("status");
+ btn.disabled=true;
+ try{
+  st.textContent="Reading PDF...";
+  var pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+  var start=1,end=pdf.numPages,range=document.getElementById("pages").value.trim();
+  if(range){var p=range.split("-").map(Number);start=Math.max(1,p[0]||1);end=Math.min(pdf.numPages,p[1]||start)}
+  var out="",res=document.getElementById("result");res.style.display="block";res.textContent="";
+  for(var i=start;i<=end;i++){
+   st.textContent="Translating page "+i+" of "+end;
+   var c=await(await pdf.getPage(i)).getTextContent();
+   var text=c.items.map(function(x){return x.str}).join(" ").replace(/\s+/g," ").trim();
+   if(!text)continue;
+   var tr="";
+   if(key){var parts=text.match(/[\s\S]{1,6000}/g)||[];for(var k=0;k<parts.length;k++)tr+=await trAI(parts[k],fn,tn,key)+"\n"}
+   else{var ch=text.match(/[\s\S]{1,450}/g)||[];for(var j=0;j<ch.length;j++)tr+=await trNormal(ch[j],codeOf(fn),codeOf(tn))+" "}
+   out+="\n\n--- Page "+i+" ---\n\n"+tr.trim();res.textContent=out;
+  }
+  if(!out.trim()){st.textContent="No text found. This PDF may be scanned pictures.";btn.disabled=false;return}
+  last=out.trim();lastTitle=file.name.replace(/\.pdf$/i,"")+"-"+tn;
+  document.getElementById("dl").style.display="flex";
+  var list=[];try{list=JSON.parse(localStorage.getItem("msList")||"[]")}catch(e){}
+  list.unshift({title:file.name,langs:fn+" to "+tn,date:new Date().toLocaleDateString(),text:last});
+  try{localStorage.setItem("msList",JSON.stringify(list))}catch(e){}
+  st.textContent="Done. Pages "+start+" to "+end;
+ }catch(e){st.textContent="Error: "+e.message}
+ btn.disabled=false;
+}
+</script></body></html>
