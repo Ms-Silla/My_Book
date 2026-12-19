@@ -1,44 +1,60 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مترجم كتابي 💖</title>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مترجم الكتاب</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
-body{background:#fff5f8;font-family:sans-serif;padding:16px;color:#4a2c3a}
-.card{background:#fff;border-radius:20px;padding:16px;box-shadow:0 4px 20px #ffd6e7;margin-bottom:12px}
-h1{text-align:center;color:#ff5c9e}label{display:block;margin-top:10px;font-weight:bold}
-input,select,textarea{width:100%;padding:12px;border:2px solid #ffd6e7;border-radius:12px;margin-top:5px;box-sizing:border-box}
-button{width:100%;padding:14px;border:none;border-radius:14px;margin-top:10px;font-size:16px;font-weight:bold;cursor:pointer}
-.btn-pink{background:#ff5c9e;color:#fff}.btn-green{background:#2ecc71;color:#fff}.btn-blue{background:#6c5ce7;color:#fff}
-.page{background:#fff;border:1px solid #ffe0ec;border-radius:14px;padding:12px;margin:10px 0}
-.orig{direction:ltr;text-align:left}.trans{background:#fff0f6;padding:10px;border-radius:10px;margin-top:8px}
-#progress{text-align:center;font-weight:bold;color:#ff5c9e}
+body{background:#ffffff;font-family:Arial,sans-serif;padding:16px;color:#111;margin:0}
+.container{max-width:800px;margin:0 auto}
+h1{text-align:center;color:#cc0000;font-size:28px}
+.card{border:2px solid #e0e0e0;border-radius:12px;padding:20px;margin-bottom:16px}
+label{display:block;margin-top:16px;font-weight:bold;font-size:18px}
+input,select,textarea{width:100%;padding:14px;border:2px solid #ccc;border-radius:8px;margin-top:6px;font-size:16px;box-sizing:border-box}
+button{width:100%;padding:16px;border:none;border-radius:8px;margin-top:14px;font-size:18px;font-weight:bold;cursor:pointer}
+.btn-translate{background:#cc0000;color:#fff}
+.btn-download{background:#111;color:#fff;display:none}
+#progressBarWrap{background:#eee;border-radius:8px;height:22px;margin-top:14px;display:none;overflow:hidden}
+#progressBar{background:#cc0000;height:100%;width:0%;text-align:center;color:#fff;font-size:14px}
+#progressText{text-align:center;font-weight:bold;margin-top:8px;font-size:16px}
+.page{border:1px solid #ddd;border-radius:8px;padding:14px;margin:12px 0}
+.orig{direction:ltr;text-align:left;font-size:16px}
+.trans{background:#f7f7f7;padding:12px;border-radius:8px;margin-top:10px;font-size:17px;line-height:1.7}
 @media print{button,input,select,textarea,label,h1,.no-print{display:none!important}}
-</style></head>
+</style>
+</head>
 <body>
+<div class="container">
 <div class="card no-print">
-<h1>مترجم كتابي 💖📚</h1>
-<label>ارفعي الكتاب PDF</label>
+<h1>مترجم الكتاب</h1>
+<label>رفع الكتاب بصيغة PDF</label>
 <input type="file" id="pdfFile" accept=".pdf">
-<label>هنترجم من لغة ايه؟</label>
-<select id="fromLang"><option value="tr">تركي</option><option value="en">انجليزي</option><option value="ar">عربي</option></select>
-<label>هنترجم لـ لغة ايه؟</label>
-<select id="toLang"><option value="ar">عربي</option><option value="tr">تركي</option><option value="en">انجليزي</option></select>
-<label>عايزة يترجم فين؟ من صفحة كام لـ كام؟</label>
-<input type="text" id="pageRange" placeholder="مثال: 7-20  او  سيبيها فاضية = الكتاب كله">
-<label>عايزاه يترجم ايه بالظبط؟ اكتبي هنا</label>
-<textarea id="whatToTranslate" placeholder="مثال: ترجم الشرح والقواعد بس، وسيب الكلمات والتمارين بالتركي"></textarea>
-<button class="btn-pink" id="translateBtn">ترجم الكتاب ✨</button>
-<button class="btn-green" onclick="window.print()">نزّل الكتاب PDF ⬇️</button>
-<div id="progress"></div>
+<label>الترجمة من لغة</label>
+<select id="fromLang"></select>
+<label>الترجمة إلى لغة</label>
+<select id="toLang"></select>
+<label>نطاق الصفحات المطلوب ترجمته</label>
+<input type="text" id="pageRange" placeholder="مثال: 7-20 أو اتركه فارغا لترجمة الكتاب كاملا">
+<label>ماذا تريد أن يترجم بالضبط؟ اكتب هنا</label>
+<textarea id="whatToTranslate" rows="4" placeholder="مثال: ترجم الشرح وشرح القواعد وعناوين التمارين فقط"></textarea>
+<button class="btn-translate" id="translateBtn">ترجمة الكتاب</button>
+<div id="progressBarWrap"><div id="progressBar">0%</div></div>
+<div id="progressText"></div>
+<button class="btn-download" id="downloadBtn">تحميل الكتاب بصيغة PDF</button>
 </div>
 <div id="book"></div>
+</div>
 <script>
 pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const langs=[["ar","العربية"],["en","الإنجليزية"],["tr","التركية"],["fr","الفرنسية"],["de","الألمانية"],["es","الإسبانية"],["it","الإيطالية"],["ru","الروسية"],["zh","الصينية"],["ja","اليابانية"],["ko","الكورية"],["pt","البرتغالية"],["nl","الهولندية"],["sv","السويدية"],["pl","البولندية"],["uk","الأوكرانية"],["fa","الفارسية"],["ur","الأردية"],["hi","الهندية"],["bn","البنغالية"],["id","الإندونيسية"],["ms","الماليزية"],["th","التايلاندية"],["vi","الفيتنامية"],["he","العبرية"],["el","اليونانية"],["cs","التشيكية"],["hu","المجرية"],["ro","الرومانية"],["da","الدنماركية"],["fi","الفنلندية"],["no","النرويجية"],["az","الأذربيجانية"],["kk","الكازاخستانية"],["uz","الأوزبكية"]];
+const fromSel=document.getElementById('fromLang'), toSel=document.getElementById('toLang');
+langs.forEach(l=>{let o1=document.createElement('option');o1.value=l[0];o1.textContent=l[1];fromSel.appendChild(o1);let o2=document.createElement('option');o2.value=l[0];o2.textContent=l[1];toSel.appendChild(o2);});
+fromSel.value='tr'; toSel.value='ar';
 let pagesText=[];
-document.getElementById('pdfFile').addEventListener('change',async e=>{
+document.getElementById('pdfFile').addEventListener('change', async e=>{
 let file=e.target.files[0]; if(!file) return;
-document.getElementById('progress').textContent='بيحمل الكتاب...';
+document.getElementById('progressText').textContent='جار تحميل الكتاب، يرجى الانتظار...';
 let buf=await file.arrayBuffer();
 let pdf=await pdfjsLib.getDocument({data:[STRIPPED]
 pagesText=[]; document.getElementById('book').innerHTML='';
@@ -51,26 +67,45 @@ let c=await page.getTextContent();
 let t=c.items.map(x=>x.str).join(' ');
 pagesText.push({num:i,text:t});
 let d=document.createElement('div'); d.className='page';
-d.innerHTML=`<b>صفحة ${i} 📄</b><div class="orig">${t}</div><div class="trans" id="t${i}">لسه متترجمش</div>`;
+d.innerHTML='<b>صفحة '+i+'</b><div class="orig">'+t+'</div><div class="trans" id="t'+i+'">لم تتم الترجمة بعد</div>';
 document.getElementById('book').appendChild(d);
 }
-document.getElementById('progress').textContent='الكتاب اتحمل ✅ دوسي ترجم';
+document.getElementById('progressText').textContent='تم تحميل الكتاب. اضغط على ترجمة الكتاب.';
 });
-document.getElementById('translateBtn').addEventListener('click',async ()=>{
-let from=document.getElementById('fromLang').value;
-let to=document.getElementById('toLang').value;
-let want=document.getElementById('whatToTranslate').value || 'ترجم الشرح بس';
-for(let p of pagesText){
-let el=document.getElementById('t'+p.num);
-el.textContent='بيترجم... ⏳';
-let chunk=p.text.substring(0,450);
-try{
-let res=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunk)}&langpair=${from}|${to}`);
-let data=await res.json();
-el.innerHTML=`<b>بال${to==='ar'?'عربي':to} 💖 (${want}):</b><br>${data.responseData.translatedText}`;
-}catch(e){el.textContent='حاولي تاني';}
-document.getElementById('progress').textContent=`ترجمنا صفحة ${p.num} ✅`;
+async function translateText(text,from,to){
+const res=await fetch('/.netlify/functions/translate',{method:'POST',body:JSON.stringify({text,from,to})});
+const data=await res.json();
+if(!data.translated) throw new Error('failed');
+return data.translated;
 }
-document.getElementById('progress').textContent='خلصنا كل الكتاب 🎉 دوسي نزّل PDF';
+document.getElementById('translateBtn').addEventListener('click', async ()=>{
+if(pagesText.length===0){alert('يرجى رفع الكتاب أولا'); return;}
+let from=fromSel.value, to=toSel.value;
+let want=document.getElementById('whatToTranslate').value || 'ترجمة الشرح فقط';
+document.getElementById('progressBarWrap').style.display='block';
+document.getElementById('downloadBtn').style.display='none';
+let total=pagesText.length;
+for(let idx=0;idx<total;idx++){
+let p=pagesText[idx];
+let el=document.getElementById('t'+p.num);
+el.textContent='جار الترجمة...';
+let pct=Math.round(((idx)/total)*100);
+document.getElementById('progressBar').style.width=pct+'%';
+document.getElementById('progressBar').textContent=pct+'%';
+document.getElementById('progressText').textContent='جار ترجمة الصفحة '+p.num+' من '+total+' ... يرجى الانتظار';
+try{
+let chunk=p.text.substring(0,1000);
+let translated=await translateText(chunk,from,to);
+el.innerHTML='<b>الترجمة:</b><br>'+translated+'<br><small>التعليمات: '+want+'</small>';
+}catch(e){el.textContent='حدث خطأ، حاول مرة أخرى';}
+await new Promise(r=>setTimeout(r,300));
+}
+document.getElementById('progressBar').style.width='100%';
+document.getElementById('progressBar').textContent='100%';
+document.getElementById('progressText').textContent='تمت ترجمة الكتاب بالكامل. يمكنك الآن تحميله.';
+document.getElementById('downloadBtn').style.display='block';
 });
-</script></body></html>
+document.getElementById('downloadBtn').addEventListener('click', ()=>{window.print();});
+</script>
+</body>
+</html>
