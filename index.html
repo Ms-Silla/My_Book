@@ -1,149 +1,50 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr"><head>
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ms-Silla | Book Translator</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,sans-serif;color:#46260f;background:#f7ecd7 url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&w=1200&auto=format&fit=crop") center/cover fixed;min-height:100vh}
+body{font-family:Inter,sans-serif;color:#46260f;background:#f7ecd7 url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&w=1200&auto=format&fit=crop") center/cover fixed}
 body:before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,rgba(251,243,226,.97),rgba(251,243,226,.94) 72%,rgba(251,243,226,.55))}
-header,main{position:relative;z-index:1}
-h1,h2,.logo,.st{font-family:"Playfair Display",serif}
+header,main{position:relative;z-index:1}h1,h2,.logo,.st{font-family:"Playfair Display",serif}
 header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:rgba(253,248,236,.96);border-bottom:1px solid #ecdcc0;position:sticky;top:0;z-index:10}
-.brand{display:flex;align-items:center;gap:11px;background:none;border:none;cursor:pointer;text-align:left}
-.emblem{width:56px;height:56px;border:1.6px solid #b98d4f;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#fff8e6,#f3e2ba);box-shadow:inset 0 0 0 4px #fdf8ec,inset 0 0 0 5px #d9bc82;flex:none}
-.logo{font-size:30px;font-weight:700;color:#4a2410;line-height:.95}
+.brand{display:flex;align-items:center;gap:11px;background:none;border:none;cursor:pointer}
+.emblem{width:56px;height:56px;border:1.6px solid #b98d4f;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#fff8e6,#f3e2ba);box-shadow:inset 0 0 0 4px #fdf8ec,inset 0 0 0 5px #d9bc82}
+.logo{font-size:30px;font-weight:700;color:#4a2410;line-height:.95;text-align:left}
 .logo small{display:block;font-family:Inter;font-size:8px;letter-spacing:3.5px;color:#a5814a;text-align:center;margin-top:4px}
-.right{display:flex;align-items:center;gap:12px}
-#siteLang{width:138px;padding:11px 10px 11px 40px;border:1px solid #dcc69e;border-radius:11px;background:#fffef9;font-size:15px}
-.burger{background:none;border:none;cursor:pointer}
-main{max-width:620px;margin:auto;padding:26px 16px 90px}
-.page{display:none}.page.on{display:block}
-.orn{display:flex;align-items:center;justify-content:center;gap:10px}
-.orn:before,.orn:after{content:"";height:1px;width:70px;background:#d9bc82}
+.right{display:flex;align-items:center;gap:12px}.burger{background:none;border:none;cursor:pointer}
+main{max-width:620px;margin:auto;padding:26px 16px 90px}.page{display:none}.page.on{display:block}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px}.orn:before,.orn:after{content:"";height:1px;width:70px;background:#d9bc82}
 .dia{width:7px;height:7px;background:#b98d4f;transform:rotate(45deg)}
-h1{text-align:center;font-size:54px;color:#5a2d10;margin:10px 0 6px}
-h2{text-align:center;font-size:38px;color:#5a2d10;margin:10px 0 18px}
+h1{text-align:center;font-size:54px;color:#5a2d10;margin:10px 0 6px}h2{text-align:center;font-size:38px;color:#5a2d10;margin:10px 0 18px}
 .sub{text-align:center;font-family:"Playfair Display",serif;font-size:22px;color:#5d3d22;margin:10px 0 24px;line-height:1.35}
 .card,.info{background:rgba(255,253,246,.97);border:1px solid #e9d8b8;border-radius:26px;padding:24px 20px;box-shadow:0 16px 38px rgba(90,60,25,.14)}
-.info{line-height:1.85;color:#5d4630}
-.info h3{font-family:"Playfair Display",serif;color:#4a2410;font-size:23px;margin:20px 0 6px}
+.info{line-height:1.85;color:#5d4630}.info h3{font-family:"Playfair Display",serif;color:#4a2410;margin:18px 0 6px}
 .head{display:flex;align-items:center;gap:13px;margin:4px 0 16px}
 .num{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8a4d1d,#4a2410);color:#f7e8c8;display:flex;align-items:center;justify-content:center;font-family:"Playfair Display",serif;font-size:23px;border:2px solid #d9bc82;flex:none}
-.st{font-size:29px;font-weight:600}
-.pdf{margin-left:auto;font-family:"Playfair Display",serif;color:#7d5a33}
+.st{font-size:29px;font-weight:600}.pdf{margin-left:auto;font-family:"Playfair Display",serif;color:#7d5a33}
 .drop{border:1.8px dashed #c9a86a;border-radius:16px;text-align:center;padding:26px 12px;background:#fdf8ec}
 .big{font-family:"Playfair Display",serif;font-size:24px;font-weight:600;margin:8px 0 2px}
 .btn{background:#fffdf6;border:1.4px solid #b98d4f;border-radius:10px;padding:9px 26px;font-size:16px;cursor:pointer;font-family:"Playfair Display",serif;color:#46260f;margin-top:10px}
-.max{margin-top:12px;color:#7d6446;font-size:14px}
-.lab{font-family:"Playfair Display",serif;font-size:18px;margin:16px 0 7px}
+.max{margin-top:12px;color:#7d6446;font-size:14px}.lab{font-family:"Playfair Display",serif;font-size:18px;margin:16px 0 7px}
 input,textarea{width:100%;padding:14px 15px;border:1px solid #dcc69e;border-radius:12px;background:#fffef9;font-size:16px;font-family:Inter;color:#46260f}
-textarea{min-height:88px}
-.box{position:relative}.box input{padding-left:42px}
-.swapWrap{text-align:center;margin:10px 0 2px}
-.swap{width:47px;height:47px;border-radius:50%;border:1.6px solid #c9a86a;background:#fdf6e3;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+textarea{min-height:88px}.box{position:relative}.box input{padding-left:42px}
+#siteLang{width:138px;padding:11px 10px 11px 40px}
+.swapWrap{text-align:center;margin:10px 0 2px}.swap{width:47px;height:47px;border-radius:50%;border:1.6px solid #c9a86a;background:#fdf6e3;cursor:pointer}
 .ic{width:43px;height:43px;border-radius:50%;background:#f7ecd4;display:flex;align-items:center;justify-content:center;flex:none}
-.segRow{display:flex;align-items:center;gap:12px;margin-top:20px}
-.seg{flex:1;display:flex;border:1.4px solid #c9a86a;border-radius:12px;overflow:hidden}
+.segRow{display:flex;align-items:center;gap:12px;margin-top:20px}.seg{flex:1;display:flex;border:1.4px solid #c9a86a;border-radius:12px;overflow:hidden}
 .seg button{flex:1;padding:13px;border:none;background:#fffdf6;font-size:16px;cursor:pointer;font-family:"Playfair Display",serif}
 .seg button.on{background:linear-gradient(180deg,#7a3f16,#4a2410);color:#f7e8c8}
 .swRow{display:flex;justify-content:space-between;align-items:center;margin-top:22px;font-family:"Playfair Display",serif;font-size:18px}
 .switch{position:relative;width:58px;height:33px}.switch input{display:none}
-.track{position:absolute;inset:0;background:#d9c9a8;border-radius:99px;cursor:pointer;transition:.25s}
+.track{position:absolute;inset:0;background:#d9c9a8;border-radius:99px;cursor:pointer}
 .track:before{content:"";position:absolute;width:27px;height:27px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.25s}
-.switch input:checked+.track{background:#5a2d10}
-.switch input:checked+.track:before{transform:translateX(25px)}
+.switch input:checked+.track{background:#5a2d10}.switch input:checked+.track:before{transform:translateX(25px)}
 .go{width:100%;margin-top:24px;padding:18px;border:none;border-radius:14px;background:linear-gradient(180deg,#7a3f16,#47260f);color:#fdf3dc;font-family:"Playfair Display",serif;font-size:25px;cursor:pointer}
-.go:disabled{opacity:.55}
-#status{text-align:center;color:#7d6446;margin-top:15px;line-height:1.7}
+#status{text-align:center;color:#7d6446;margin-top:15px}
 #result{display:none;white-space:pre-wrap;line-height:1.95;background:#fffdf6;border:1px solid #e7d9bd;border-radius:16px;padding:20px;margin-top:20px;font-size:17px}
-.dl{display:none;gap:8px;margin-top:16px;flex-wrap:wrap}
-.dl button{flex:1;min-width:100px;padding:14px 6px;border-radius:12px;border:1.4px solid #b98d4f;background:#fffdf6;font-family:"Playfair Display",serif;font-size:16px;cursor:pointer;color:#46260f}
+.dl{display:none;gap:8px;margin-top:16px;flex-wrap:wrap}.dl button{flex:1;min-width:96px;padding:14px 6px;border-radius:12px;border:1.4px solid #b98d4f;background:#fffdf6;font-family:"Playfair Display",serif;font-size:16px;cursor:pointer}
 .feat{display:flex;text-align:center;margin-top:30px;gap:8px}.feat div{flex:1}
 .feat .ic{margin:0 auto 9px;width:58px;height:58px;border:1.4px solid #d9bc82;background:#fdf8ec}
-.feat b{font-family:"Playfair Display",serif;display:block}.feat span{font-size:12.5px;color:#7d6446}
-.copy{text-align:center;color:#7d6446;font-size:13px;margin-top:16px;line-height:1.7}
-.step{display:flex;gap:14px;margin:16px 0}
-.saved{border:1px solid #e7d9bd;border-radius:16px;padding:16px;margin:14px 0;background:#fffef9}
-.saved p{white-space:pre-wrap;max-height:150px;overflow:auto;margin:8px 0}
-.keyBox{background:#fdf6e3;border:1.4px solid #d9bc82;border-radius:16px;padding:18px;margin-top:20px;line-height:1.85}
-.keyBox a{color:#7a3f16;font-weight:600;word-break:break-all}
-#ov{display:none;position:fixed;inset:0;background:rgba(60,38,16,.45);z-index:40}
-#drawer{position:fixed;top:0;left:-340px;width:322px;max-width:87vw;height:100%;background:linear-gradient(180deg,#fdf8ec,#f9efdb);z-index:50;transition:.32s;padding:22px 20px;border-radius:0 26px 26px 0;overflow:auto}
-#drawer.on{left:0}
-[dir=rtl] #drawer{left:auto;right:-340px;border-radius:26px 0 0 26px}
-[dir=rtl] #drawer.on{right:0}
-.dtop{display:flex;justify-content:space-between}
-.x{background:none;border:none;cursor:pointer}
-.div{display:flex;align-items:center;gap:10px;margin:20px 0 8px}
-.div:before,.div:after{content:"";flex:1;height:1px;background:#e0cda6}
-#drawer a{display:flex;align-items:center;gap:15px;padding:13px 12px;color:#46260f;text-decoration:none;font-family:"Playfair Display",serif;font-size:24px;border-radius:14px}
-#drawer a.on{background:#f6e8cb}
-.slab{display:flex;align-items:center;gap:12px;font-family:"Playfair Display",serif;font-size:20px;margin:8px 0 12px}
-#drawerLang{border-radius:99px}
-#warn{display:none;position:fixed;inset:0;background:rgba(60,38,16,.55);z-index:70;align-items:center;justify-content:center;padding:20px}
-.warnCard{background:#fffdf6;border:1px solid #e0cda6;border-radius:24px;padding:26px 22px;max-width:420px;width:100%;line-height:1.85;color:#5d4630}
-.warnCard h3{font-family:"Playfair Display",serif;color:#4a2410;font-size:26px;margin-bottom:8px}
-.warnCard a{color:#7a3f16;font-weight:600;word-break:break-all}
-.warnCard button{width:100%;padding:14px;border-radius:12px;margin-top:10px;font-family:"Playfair Display",serif;font-size:17px;cursor:pointer}
-.warnMain{background:linear-gradient(180deg,#7a3f16,#47260f);color:#fdf3dc;border:none}
-.warnAlt{background:#fffdf6;border:1.4px solid #b98d4f;color:#46260f}
-#chatBtn{position:fixed;bottom:20px;right:20px;width:62px;height:62px;border-radius:50%;border:2px solid #d9bc82;background:linear-gradient(180deg,#7a3f16,#47260f);cursor:pointer;z-index:60;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 26px rgba(90,45,16,.35)}
-#chat{display:none;position:fixed;bottom:94px;right:16px;width:340px;max-width:calc(100vw - 32px);height:460px;max-height:70vh;background:#fffdf6;border:1px solid #e0cda6;border-radius:24px;z-index:60;flex-direction:column;overflow:hidden;box-shadow:0 22px 48px rgba(60,38,16,.3)}
-.chatHead{background:linear-gradient(180deg,#7a3f16,#47260f);color:#fdf3dc;padding:16px 18px;font-family:"Playfair Display",serif;font-size:20px;display:flex;justify-content:space-between;align-items:center}
-.chatHead button{background:none;border:none;color:#fdf3dc;font-size:20px;cursor:pointer}
-#chatMsgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:85%;padding:11px 14px;border-radius:16px;line-height:1.65;font-size:15px;white-space:pre-wrap}
-.msg.bot{background:#f7ecd4;align-self:flex-start}
-.msg.me{background:#5a2d10;color:#fdf3dc;align-self:flex-end}
-.chatFoot{display:flex;gap:8px;padding:12px;border-top:1px solid #eee0c4}
-.chatFoot input{flex:1;padding:12px}
-.chatFoot button{padding:12px 18px;border:none;border-radius:12px;background:#5a2d10;color:#fdf3dc;cursor:pointer;font-family:"Playfair Display",serif}
-@media(max-width:430px){h1{font-size:44px}.logo{font-size:23px}#siteLang{width:116px}.st{font-size:24px}}
-</style></head><body>
-<datalist id="langs"></datalist>
-<div id="ov" onclick="menu(false)"></div>
-<nav id="drawer">
-<div class="dtop"><button class="brand" onclick="show('about')"><span class="emblem" id="logo1"></span><span class="logo">Ms-Silla<small>BOOK TRANSLATOR</small></span></button>
-<button class="x" onclick="menu(false)"><svg width="22" height="22" viewBox="0 0 24 24" stroke="#46260f" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
-<div class="div"><span class="dia"></span></div>
-<a href="#" id="n-home" class="on" onclick="show('home');return false"><span class="ic" data-icon="home"></span><span data-en="Home">Home</span></a>
-<a href="#" id="n-how" onclick="show('how');return false"><span class="ic" data-icon="gear"></span><span data-en="How It Works">How It Works</span></a>
-<a href="#" id="n-mine" onclick="show('mine');return false"><span class="ic" data-icon="book"></span><span data-en="My Translations">My Translations</span></a>
-<a href="#" id="n-about" onclick="show('about');return false"><span class="ic" data-icon="info"></span><span data-en="About">About</span></a>
-<a href="#" id="n-help" onclick="show('help');return false"><span class="ic" data-icon="help"></span><span data-en="Help and FAQ">Help and FAQ</span></a>
-<div class="div"><span class="dia"></span></div>
-<div class="slab"><span data-icon="globe"></span><span data-en="Site Language">Site Language</span></div>
-<div class="box"><span data-icon="globe2"></span><input id="drawerLang" list="langs" value="English"></div>
-<p class="copy">© 2026 Ms-Silla<br><span data-en="All rights reserved.">All rights reserved.</span></p>
-</nav>
-<header>
-<button class="brand" onclick="show('about')"><span class="emblem" id="logo2"></span><span class="logo">Ms-Silla<small>BOOK TRANSLATOR</small></span></button>
-<div class="right"><div class="box"><span data-icon="globe2"></span><input id="siteLang" list="langs" value="English"></div>
-<button class="burger" onclick="menu(true)"><svg width="27" height="20" viewBox="0 0 26 20"><path d="M1 2h24M1 10h24M1 18h24" stroke="#46260f" stroke-width="2.3" stroke-linecap="round"/></svg></button></div>
-</header>
-<main>
-<section class="page on" id="p-home">
-<div class="orn"><span class="dia"></span></div><h1 data-en="Book Translator">Book Translator</h1><div class="orn"><span class="dia"></span></div>
-<p class="sub"><span data-en="Translate your favorite books,">Translate your favorite books,</span><br><span data-en="chapter by chapter">chapter by chapter</span></p>
-<div class="card">
-<div class="head"><div class="num">1</div><div class="st" data-en="Upload your book (PDF)">Upload your book (PDF)</div><div class="pdf">PDF</div></div>
-<div class="drop"><span data-icon="upload"></span><div class="big" id="fileName" data-en="Drop your file here">Drop your file here</div>
-<div data-en="or">or</div><button class="btn" onclick="document.getElementById('pdf').click()" data-en="Browse files">Browse files</button>
-<div class="max" data-en="Max file size: 50 MB">Max file size: 50 MB</div><input type="file" id="pdf" accept="application/pdf" hidden></div>
-<div class="head" style="margin-top:28px"><div class="num">2</div><div class="st" data-en="Book Language">Book Language</div></div>
-<div class="lab" data-en="Book Language">Book Language</div>
-<div class="box"><span data-icon="search"></span><input id="fromLang" list="langs" value="Turkish"></div>
-<div class="swapWrap"><button class="swap" onclick="swap()"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#8a6535" stroke-width="2" stroke-linecap="round"><path d="M4 8h13m0 0-3.5-3.5M17 8l-3.5 3.5M20 16H7m0 0 3.5 3.5M7 16l3.5-3.5"/></svg></button></div>
-<div class="lab" data-en="Translate To">Translate To</div>
-<div class="box"><span data-icon="search"></span><input id="toLang" list="langs" value="Arabic"></div>
-<div class="lab" data-en="Page Range">Page Range</div><input id="pages" placeholder="e.g. 1-20">
-<div class="head" style="margin-top:26px"><span class="ic" data-icon="sliders"></span><div class="st" data-en="Customize">Customize</div></div>
-<div class="lab" style="margin-top:0" data-en="How do you want it translated?">How do you want it translated?</div>
-<textarea id="custom"></textarea>
-<div class="lab">Gemini API Key</div><input id="apiKey" type="password">
-<p style="color:#7d6446;font-size:13px;margin-top:7px;line-height:1.7"><span data-en="With the key, your instructions are followed exactly. Get it free from">With the key, your instructions are followed exactly. Get it free from</span>
-<a href="https://aistudio.google.com/apikey" target="_blank" style="color:#7a3f16;font-weight:600">aistudio.google.com/apikey</a></p>
-<div class="segRow"><div class="lab" style="margin:0" data-en="Translation Style:">Translation Style:</div>
-<div class="seg"><button id="lit" class="on" onclick="setStyle('Literary')" data-en="Literary">Literary</button><button id="sim" onclick="setStyle('Simple')" data-en="Simple">Simple</button
+.feat b
