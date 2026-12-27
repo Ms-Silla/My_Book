@@ -1,50 +1,109 @@
-<!DOCTYPE html><html lang="en" dir="ltr"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ms-Silla | Book Translator</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ms-Silla</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,sans-serif;color:#46260f;background:#f7ecd7 url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&w=1200&auto=format&fit=crop") center/cover fixed}
-body:before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,rgba(251,243,226,.97),rgba(251,243,226,.94) 72%,rgba(251,243,226,.55))}
-header,main{position:relative;z-index:1}h1,h2,.logo,.st{font-family:"Playfair Display",serif}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:rgba(253,248,236,.96);border-bottom:1px solid #ecdcc0;position:sticky;top:0;z-index:10}
-.brand{display:flex;align-items:center;gap:11px;background:none;border:none;cursor:pointer}
-.emblem{width:56px;height:56px;border:1.6px solid #b98d4f;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#fff8e6,#f3e2ba);box-shadow:inset 0 0 0 4px #fdf8ec,inset 0 0 0 5px #d9bc82}
-.logo{font-size:30px;font-weight:700;color:#4a2410;line-height:.95;text-align:left}
-.logo small{display:block;font-family:Inter;font-size:8px;letter-spacing:3.5px;color:#a5814a;text-align:center;margin-top:4px}
-.right{display:flex;align-items:center;gap:12px}.burger{background:none;border:none;cursor:pointer}
-main{max-width:620px;margin:auto;padding:26px 16px 90px}.page{display:none}.page.on{display:block}
-.orn{display:flex;align-items:center;justify-content:center;gap:10px}.orn:before,.orn:after{content:"";height:1px;width:70px;background:#d9bc82}
-.dia{width:7px;height:7px;background:#b98d4f;transform:rotate(45deg)}
-h1{text-align:center;font-size:54px;color:#5a2d10;margin:10px 0 6px}h2{text-align:center;font-size:38px;color:#5a2d10;margin:10px 0 18px}
-.sub{text-align:center;font-family:"Playfair Display",serif;font-size:22px;color:#5d3d22;margin:10px 0 24px;line-height:1.35}
-.card,.info{background:rgba(255,253,246,.97);border:1px solid #e9d8b8;border-radius:26px;padding:24px 20px;box-shadow:0 16px 38px rgba(90,60,25,.14)}
-.info{line-height:1.85;color:#5d4630}.info h3{font-family:"Playfair Display",serif;color:#4a2410;margin:18px 0 6px}
-.head{display:flex;align-items:center;gap:13px;margin:4px 0 16px}
-.num{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8a4d1d,#4a2410);color:#f7e8c8;display:flex;align-items:center;justify-content:center;font-family:"Playfair Display",serif;font-size:23px;border:2px solid #d9bc82;flex:none}
-.st{font-size:29px;font-weight:600}.pdf{margin-left:auto;font-family:"Playfair Display",serif;color:#7d5a33}
-.drop{border:1.8px dashed #c9a86a;border-radius:16px;text-align:center;padding:26px 12px;background:#fdf8ec}
-.big{font-family:"Playfair Display",serif;font-size:24px;font-weight:600;margin:8px 0 2px}
-.btn{background:#fffdf6;border:1.4px solid #b98d4f;border-radius:10px;padding:9px 26px;font-size:16px;cursor:pointer;font-family:"Playfair Display",serif;color:#46260f;margin-top:10px}
-.max{margin-top:12px;color:#7d6446;font-size:14px}.lab{font-family:"Playfair Display",serif;font-size:18px;margin:16px 0 7px}
-input,textarea{width:100%;padding:14px 15px;border:1px solid #dcc69e;border-radius:12px;background:#fffef9;font-size:16px;font-family:Inter;color:#46260f}
-textarea{min-height:88px}.box{position:relative}.box input{padding-left:42px}
-#siteLang{width:138px;padding:11px 10px 11px 40px}
-.swapWrap{text-align:center;margin:10px 0 2px}.swap{width:47px;height:47px;border-radius:50%;border:1.6px solid #c9a86a;background:#fdf6e3;cursor:pointer}
-.ic{width:43px;height:43px;border-radius:50%;background:#f7ecd4;display:flex;align-items:center;justify-content:center;flex:none}
-.segRow{display:flex;align-items:center;gap:12px;margin-top:20px}.seg{flex:1;display:flex;border:1.4px solid #c9a86a;border-radius:12px;overflow:hidden}
-.seg button{flex:1;padding:13px;border:none;background:#fffdf6;font-size:16px;cursor:pointer;font-family:"Playfair Display",serif}
-.seg button.on{background:linear-gradient(180deg,#7a3f16,#4a2410);color:#f7e8c8}
-.swRow{display:flex;justify-content:space-between;align-items:center;margin-top:22px;font-family:"Playfair Display",serif;font-size:18px}
-.switch{position:relative;width:58px;height:33px}.switch input{display:none}
-.track{position:absolute;inset:0;background:#d9c9a8;border-radius:99px;cursor:pointer}
-.track:before{content:"";position:absolute;width:27px;height:27px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.25s}
-.switch input:checked+.track{background:#5a2d10}.switch input:checked+.track:before{transform:translateX(25px)}
-.go{width:100%;margin-top:24px;padding:18px;border:none;border-radius:14px;background:linear-gradient(180deg,#7a3f16,#47260f);color:#fdf3dc;font-family:"Playfair Display",serif;font-size:25px;cursor:pointer}
-#status{text-align:center;color:#7d6446;margin-top:15px}
-#result{display:none;white-space:pre-wrap;line-height:1.95;background:#fffdf6;border:1px solid #e7d9bd;border-radius:16px;padding:20px;margin-top:20px;font-size:17px}
-.dl{display:none;gap:8px;margin-top:16px;flex-wrap:wrap}.dl button{flex:1;min-width:96px;padding:14px 6px;border-radius:12px;border:1.4px solid #b98d4f;background:#fffdf6;font-family:"Playfair Display",serif;font-size:16px;cursor:pointer}
-.feat{display:flex;text-align:center;margin-top:30px;gap:8px}.feat div{flex:1}
-.feat .ic{margin:0 auto 9px;width:58px;height:58px;border:1.4px solid #d9bc82;background:#fdf8ec}
-.feat b
+*{box-sizing:border-box}body{margin:0;font-family:Inter;color:#46260f;background:url(https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&w=1200) center/cover fixed}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,#fbf3e2f7,#fbf3e2e8 75%,#fbf3e280)}
+header,main{position:relative}header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:#fdf8ecf5;border-bottom:1px solid #ecdcc0;position:sticky;top:0;z-index:5}
+.logo{font-family:"Playfair Display";font-size:30px;font-weight:700;color:#4a2410}.logo small{display:block;font-family:Inter;font-size:8px;letter-spacing:3px;color:#a5814a;text-align:center}
+main{max-width:620px;margin:auto;padding:24px 16px 90px}h1,h2{font-family:"Playfair Display";text-align:center;color:#5a2d10}h1{font-size:52px;margin:8px}
+.sub{text-align:center;font-family:"Playfair Display";font-size:21px}.card{background:#fffdf6f8;border:1px solid #e9d8b8;border-radius:26px;padding:24px 20px;box-shadow:0 16px 38px #5a3c1924;line-height:1.8}
+.head{display:flex;gap:13px;align-items:center;margin:18px 0 14px}.num{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8a4d1d,#4a2410);color:#f7e8c8;display:flex;align-items:center;justify-content:center;font-family:"Playfair Display";font-size:23px;border:2px solid #d9bc82}
+.st{font-family:"Playfair Display";font-size:28px;font-weight:600}.drop{border:1.8px dashed #c9a86a;border-radius:16px;text-align:center;padding:24px;background:#fdf8ec}
+.lab{font-family:"Playfair Display";font-size:18px;margin:15px 0 6px}input,textarea,select{width:100%;padding:13px;border:1px solid #dcc69e;border-radius:12px;background:#fffef9;font-size:16px}
+.btn,.go{cursor:pointer;font-family:"Playfair Display"}.btn{background:#fffdf6;border:1.4px solid #b98d4f;border-radius:10px;padding:9px 24px;font-size:16px}
+.go{width:100%;margin-top:20px;padding:17px;border:0;border-radius:14px;background:linear-gradient(#7a3f16,#47260f);color:#fdf3dc;font-size:24px}
+.swap{display:block;margin:10px auto;width:46px;height:46px;border-radius:50%;border:1.6px solid #c9a86a;background:#fdf6e3;cursor:pointer}
+#result{display:none;white-space:pre-wrap;line-height:1.9;background:#fffdf6;border:1px solid #e7d9bd;border-radius:16px;padding:18px;margin-top:16px}
+.dl{display:none;gap:7px;flex-wrap:wrap;margin-top:14px}.dl button{flex:1;min-width:88px;padding:12px 4px;border-radius:11px;border:1.4px solid #b98d4f;background:#fffdf6;font-family:"Playfair Display";cursor:pointer}
+#warn{display:none;position:fixed;inset:0;background:#3c26108c;z-index:9;align-items:center;justify-content:center;padding:18px}
+.wc{background:#fffdf6;border-radius:24px;padding:24px;max-width:420px;line-height:1.8}.wc button{width:100%;padding:13px;margin-top:9px;border-radius:11px;cursor:pointer;font-family:"Playfair Display";font-size:16px}
+.dark{background:#4a2410;color:#fdf3dc;border:0}.light{background:#fff;border:1.4px solid #b98d4f}
+#chatBtn{position:fixed;right:18px;bottom:18px;width:60px;height:60px;border-radius:50%;background:#4a2410;border:2px solid #d9bc82;z-index:8;cursor:pointer}
+#chat{display:none;position:fixed;right:14px;bottom:88px;width:330px;max-width:92vw;height:430px;background:#fffdf6;border-radius:22px;z-index:8;flex-direction:column;overflow:hidden;border:1px solid #e0cda6}
+.ch{background:#4a2410;color:#fdf3dc;padding:15px;font-family:"Playfair Display";display:flex;justify-content:space-between}.ch button{background:none;border:0;color:#fff}
+#msgs{flex:1;overflow:auto;padding:14px}.m{padding:10px 13px;border-radius:15px;margin:8px 0;max-width:85%;line-height:1.6}.bot{background:#f7ecd4}.me{background:#5a2d10;color:#fff;margin-left:auto}
+.cf{display:flex;gap:7px;padding:11px}.cf button{background:#5a2d10;color:#fff;border:0;border-radius:11px;padding:0 16px}
+.nav{text-align:center;margin:14px}.nav button{margin:3px}.key{background:#fdf6e3;border:1.4px solid #d9bc82;border-radius:15px;padding:16px}
+a{color:#7a3f16;font-weight:600;word-break:break-all}
+</style></head><body>
+<header><div class="logo">Ms-Silla<small>BOOK TRANSLATOR</small></div>
+<select id="site" style="width:125px" onchange="lang(this.value)"><option value="en">English</option><option value="ar">Arabic</option></select></header>
+<main><div class="nav"><button class="btn" onclick="page(0)" data-e="Home" data-a="الرئيسية">Home</button><button class="btn" onclick="page(1)" data-e="How It Works" data-a="ازاي بيشتغل">How It Works</button><button class="btn" onclick="page(2)" data-e="My Translations" data-a="ترجماتي">My Translations</button></div>
+
+<section id="p0"><h1 data-e="Book Translator" data-a="مترجم الكتب">Book Translator</h1><p class="sub" data-e="Translate your favorite books, chapter by chapter" data-a="ترجمي كتبك المفضلة، فصل فصل">Translate your favorite books, chapter by chapter</p>
+<div class="card"><div class="head"><div class="num">1</div><div class="st" data-e="Upload your book (PDF)" data-a="ارفعي الكتاب (PDF)">Upload your book (PDF)</div></div>
+<div class="drop"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#8a6535" stroke-width="1.5"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M12 17v-6m0 0-2.5 2.5M12 11l2.5 2.5"/></svg>
+<div id="fn" style="font-family:'Playfair Display';font-size:23px" data-e="Drop your file here" data-a="اسحبي الملف هنا">Drop your file here</div>
+<button class="btn" onclick="f.click()" data-e="Browse files" data-a="اختاري ملف">Browse files</button><div data-e="Max file size: 50 MB" data-a="أقصى حجم: 50 ميجا">Max file size: 50 MB</div>
+<input type="file" id="f" accept="application/pdf" hidden></div>
+<div class="head"><div class="num">2</div><div class="st" data-e="Book Language" data-a="لغة الكتاب">Book Language</div></div>
+<select id="from"><option value="tr">Turkish</option><option value="en">English</option><option value="ar">Arabic</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option></select>
+<button class="swap" onclick="[from.value,to.value]=[to.value,from.value]"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a6535" stroke-width="2"><path d="M4 8h13m0 0-3-3m3 3-3 3M20 16H7m0 0 3 3m-3-3 3-3"/></svg></button>
+<div class="lab" data-e="Translate To" data-a="الترجمة إلى">Translate To</div>
+<select id="to"><option value="ar">Arabic</option><option value="en">English</option><option value="tr">Turkish</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option></select>
+<div class="lab" data-e="Page Range" data-a="نطاق الصفحات">Page Range</div><input id="pages" placeholder="e.g. 1-20">
+<div class="head"><div class="st" data-e="Customize" data-a="تخصيص">Customize</div></div>
+<div class="lab" data-e="How do you want it translated?" data-a="عايزة الترجمة تبقى ازاي؟">How do you want it translated?</div><textarea id="custom"></textarea>
+<div class="lab">Gemini API Key</div><input id="key" type="password">
+<p><span data-e="With the key, your instructions are followed exactly. Get it free from" data-a="بالمفتاح تعليماتك هتتنفذ بالحرف. هاتيه مجانا من">With the key, your instructions are followed exactly. Get it free from</span> <a target="_blank" href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a></p>
+<div class="lab" data-e="Translation Style" data-a="أسلوب الترجمة">Translation Style</div>
+<select id="style"><option>Literary</option><option>Simple</option></select>
+<label style="display:block;margin-top:15px"><input type="checkbox" id="keep" checked style="width:auto"> <span data-e="Keep character names" data-a="الحفاظ على أسماء الشخصيات">Keep character names</span></label>
+<button class="go" id="go" onclick="go()" data-e="Translate Book" data-a="ترجمة الكتاب">Translate Book</button><p id="st" style="text-align:center"></p>
+<div class="dl" id="dl"><button onclick="dl()" data-e="Download" data-a="تنزيل">Download</button><button onclick="print()" data-e="Save as PDF" data-a="حفظ PDF">Save as PDF</button><button onclick="navigator.clipboard.writeText(last);st.textContent='Copied'" data-e="Copy" data-a="نسخ">Copy</button><button onclick="listen()" data-e="Listen" data-a="اسمعي">Listen</button><button onclick="fz(1)">A+</button><button onclick="fz(-1)">A-</button></div>
+<div id="result"></div></div></section>
+
+<section id="p1" style="display:none"><h2 data-e="How It Works" data-a="ازاي بيشتغل">How It Works</h2><div class="card">
+<p data-e="1. Upload a PDF. 2. Choose languages. 3. Write pages like 1-20 or leave empty. 4. Customize. 5. Translate and download." data-a="1. ارفعي PDF. 2. اختاري اللغات. 3. اكتبي الصفحات 1-20 أو سيبيها فاضية. 4. خصصي. 5. ترجمي ونزلي.">1. Upload a PDF. 2. Choose languages. 3. Write pages like 1-20 or leave empty. 4. Customize. 5. Translate and download.</p>
+<div class="key"><h3 data-e="Important: the Gemini key" data-a="مهم: مفتاح Gemini">Important: the Gemini key</h3>
+<p data-e="Customize instructions need a free Gemini key. Without it, translation is normal and instructions are ignored." data-a="تعليمات التخصيص محتاجة مفتاح Gemini مجاني. من غيره الترجمة عادية والتعليمات هتتتجاهل.">Customize instructions need a free Gemini key. Without it, translation is normal and instructions are ignored.</p>
+<p>1. <a target="_blank" href="https://aistudio.google.com/apikey">https://aistudio.google.com/apikey</a></p>
+<p data-e="2. Sign in with Google. 3. Press Create API key. 4. Copy the code. 5. Paste it in Gemini API Key." data-a="2. سجلي بجوجل. 3. دوسي Create API key. 4. انسخي الكود. 5. الصقيه في خانة Gemini API Key.">2. Sign in with Google. 3. Press Create API key. 4. Copy the code. 5. Paste it in Gemini API Key.</p></div></div></section>
+
+<section id="p2" style="display:none"><h2 data-e="My Translations" data-a="ترجماتي">My Translations</h2><div class="card" id="saved"></div></section>
+<p style="text-align:center">© 2026 Ms-Silla</p></main>
+
+<div id="warn"><div class="wc"><h3 data-e="Wait, your instructions need the key" data-a="استني، تعليماتك محتاجة المفتاح">Wait, your instructions need the key</h3>
+<p data-e="You wrote instructions, but there is no Gemini key, so they will not be followed." data-a="كتبتي تعليمات بس مفيش مفتاح، فمش هتتنفذ.">You wrote instructions, but there is no Gemini key, so they will not be followed.</p>
+<a target="_blank" href="https://aistudio.google.com/apikey">https://aistudio.google.com/apikey</a>
+<button class="dark" onclick="wa('k')" data-e="Get the key first" data-a="أجيب المفتاح الأول">Get the key first</button>
+<button class="light" onclick="wa('g')" data-e="Translate normally anyway" data-a="ترجم عادي وخلاص">Translate normally anyway</button>
+<button class="light" onclick="wa('c')" data-e="Cancel" data-a="إلغاء">Cancel</button></div></div>
+
+<button id="chatBtn" onclick="chat.style.display=chat.style.display=='flex'?'none':'flex';if(!msgs.innerHTML)add('bot',cur=='ar'?'اسأليني عن الترجمة أو المفتاح أو الصفحات.':'Ask me about translation, the key, or pages.')"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#f7e8c8" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></button>
+<div id="chat"><div class="ch"><span data-e="Ask Ms-Silla AI" data-a="اسألي Ms-Silla AI">Ask Ms-Silla AI</span><button onclick="chat.style.display='none'">✕</button></div>
+<div id="msgs"></div><div class="cf"><input id="q" placeholder="Ask me anything..."><button onclick="send()" data-e="Send" data-a="ابعت">Send</button></div></div>
+
+<script>
+let file,last="",cur="en",size=17,wr;const $=id=>document.getElementById(id);
+pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+f.onchange=e=>{file=e.target.files[0];if(file)fn.textContent=file.name};
+key.value=localStorage.msKey||"";key.onchange=()=>localStorage.msKey=key.value.trim();
+function page(n){[0,1,2].forEach(i=>$("p"+i).style.display=i==n?"block":"none");if(n==2)saved.textContent=localStorage.msLast||"No translations yet.";scrollTo(0,0)}
+function lang(l){cur=l;document.documentElement.lang=l;document.documentElement.dir=l=="ar"?"rtl":"ltr";document.querySelectorAll("[data-e]").forEach(e=>e.textContent=l=="ar"?e.dataset.a:e.dataset.e)}
+function wa(a){warn.style.display="none";if(a=="k")open("https://aistudio.google.com/apikey");wr(a)}
+function fz(d){size=Math.max(13,Math.min(28,size+d));result.style.fontSize=size+"px"}
+function dl(){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([last]));a.download="Ms-Silla.txt";a.click()}
+function listen(){if(speechSynthesis.speaking)return speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(last.slice(0,3000));u.lang=to.value;speechSynthesis.speak(u)}
+function add(w,t){let d=document.createElement("div");d.className="m "+w;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=9999;return d}
+async function gem(p){let r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key="+key.value.trim(),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:p}]}]})});let d=await r.json();if(d.error)throw Error(d.error.message);return d.candidates[0].content.parts.map(x=>x.text).join("")}
+async function send(){let t=q.value.trim();if(!t)return;q.value="";add("me",t);
+if(key.value.trim()){let w=add("bot","...");try{w.textContent=await gem("Ms-Silla help assistant, answer briefly in question language. PDF, pages 1-20, Customize needs free Gemini key https://aistudio.google.com/apikey, Download/Copy/Listen/A+/A-. Q:"+t)}catch(e){w.textContent="Error"}return}
+add("bot",/مفتاح|key|api/i.test(t)?"https://aistudio.google.com/apikey - Create API key, copy, paste in Gemini API Key.":/صفح|page/i.test(t)?"Write 1-20, or leave empty for whole book.":"Upload PDF, choose languages and pages, press Translate Book.")}
+q.onkeydown=e=>{if(e.key=="Enter")send()};
+async function tr(c){let d=await(await fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(c)+"&langpair="+from.value+"|"+to.value)).json();return d.responseData.translatedText||c}
+async function go(){if(!file)return alert("Choose a PDF first");
+if(!key.value.trim()&&(custom.value.trim()||style.value=="Simple")){warn.style.display="flex";if(await new Promise(r=>wr=r)!="g")return}
+$("go").disabled=true;st.textContent="Reading PDF...";
+try{let pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise,s=1,e=pdf.numPages;
+if(pages.value.includes("-")){let p=pages.value.split("-").map(Number);s=Math.max(1,p[0]);e=Math.min(e,p[1]||s)}
+let out="";result.style.display="block";
+for(let i=s;i<=e;i++){st.textContent="Translating page "+i+" / "+e;
+let c=await(await pdf.getPage(i)).getTextContent(),t=c.items.map(x=>x.str).join(" ").trim();if(!t)continue;let r="";
+if(key.value.trim())r=await gem(`Translate to ${to.value}. Style ${style.value}. ${keep.checked?"Keep character names. ":""}${custom.value?"Follow exactly: "+custom.value+". ":""}Only translation:\n`+t.slice(0,6000));
+else for(let ch of t.match(/[\s\S]{1,450}/g)||[])r+=await tr(ch)+" ";
+out+=`\n\n--- Page ${i} ---\n\n`+r;result.textContent=out}
+last=out.trim();localStorage.msLast=last;$("dl").style.display="flex";st.textContent=last?"Done":"No text found. Scanned PDF."}
+catch(e){st.textContent="Error: "+e.message}$("go").disabled=false}
+</script></body></html>
